@@ -1,86 +1,99 @@
 #include <iostream>
+#include <stdexcept>
 
-struct SequenceTracker
+namespace tsvetkov
 {
-  int first_max;
-  int second_max;
-  bool has_first;
-  bool has_second;
-
-  SequenceTracker():
-    first_max(0),
-    second_max(0),
-    has_first(false),
-    has_second(false)
-  {}
-
-  void process(int value)
+  struct Max
   {
-    if (!has_first)
+    int value;
+    bool has_value;
+
+    Max():
+      value(0),
+      has_value(false)
+    {}
+
+    void operator()(int next)
     {
-      first_max = value;
-      has_first = true;
-    }
-    else if (!has_second)
-    {
-      if (value > first_max)
+      if (!has_value || next > value)
       {
-        second_max = first_max;
-        first_max = value;
-      }
-      else
-      {
-        second_max = value;
-      }
-      has_second = true;
-    }
-    else
-    {
-      if (value > first_max)
-      {
-        second_max = first_max;
-        first_max = value;
-      }
-      else if (value > second_max)
-      {
-        second_max = value;
+        value = next;
+        has_value = true;
       }
     }
-  }
 
-  bool canCalculate() const
-  {
-    return has_second;
-  }
+    int operator()() const
+    {
+      if (!has_value)
+      {
+        throw std::logic_error("Последовательность пуста");
+      }
+      return value;
+    }
+  };
 
-  int getResult() const
+  struct SubMax
   {
-    return first_max - second_max;
-  }
-};
+    Max max;
+    int value;
+    bool has_value;
+
+    SubMax():
+      value(0),
+      has_value(false)
+    {}
+
+    void operator()(int next)
+    {
+      if (!max.has_value)
+      {
+        max(next);
+      }
+      else if (next > max.value)
+      {
+        value = max.value;
+        has_value = true;
+        max(next);
+      }
+      else if (!has_value || next > value)
+      {
+        value = next;
+        has_value = true;
+      }
+    }
+
+    int operator()() const
+    {
+      if (!has_value)
+      {
+        throw std::logic_error("Последовательность слишком короткая");
+      }
+      return value;
+    }
+  };
+}
 
 int main()
 {
+  tsvetkov::SubMax sub_max;
   int value = 0;
-  SequenceTracker tracker;
-
   while ((std::cin >> value) && (value != 0))
   {
-    tracker.process(value);
+    sub_max(value);
   }
-
   if (!std::cin)
   {
-    std::cerr << "Invalid input data\n";
+    std::cerr << "Некорректные входные данные\n";
     return 1;
   }
-
-  if (!tracker.canCalculate())
+  try
   {
-    std::cerr << "Sequence is too short\n";
+    std::cout << sub_max() << "\n";
+  }
+  catch (const std::logic_error& e)
+  {
+    std::cerr << e.what() << "\n";
     return 2;
   }
-
-  std::cout << tracker.getResult() << "\n";
   return 0;
 }
