@@ -1,4 +1,4 @@
-#include "composite-shape.hpp"
+#include "polymorphic-composite-shape.hpp"
 
 #include "../common/Ellipse.hpp"
 #include "../common/diamond.hpp"
@@ -28,8 +28,14 @@ int main()
   const semenov::Ellipse ellipse({2, 3}, 4, 2);
   semenov::CompositeShape figures;
   figures.append(rectangle);
-  figures.append(diamond);
-  figures.append(ellipse);
+  semenov::PolymorphicCompositeShape inner;
+  inner.append(ellipse);
+  inner.append(rectangle);
+
+  semenov::PolymorphicCompositeShape outer;
+  outer.append(diamond);
+  outer.append(static_cast<const semenov::Shape&>(inner));
+  figures.append(static_cast<const semenov::Shape&>(outer));
 
   std::cout << "Before scaling:\n";
   semenov::printFigures(figures);
