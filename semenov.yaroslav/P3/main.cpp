@@ -37,12 +37,12 @@ int main(int argc, char* argv[])
 
   constexpr std::size_t capacity = 10000;
   const bool dynamic = std::strcmp(argv[1], "2") == 0;
-  if (rows < 0 || cols < 0 || (cols != 0 && rows > std::numeric_limits<int>::max() / cols))
+  if (rows < 0 || cols < 0 || (cols != 0 && rows > std::numeric_limits< int >::max() / cols))
   {
     std::cerr << "Invalid matrix size\n";
     return 2;
   }
-  const std::size_t count = static_cast<std::size_t>(rows) * cols;
+  const std::size_t count = static_cast< std::size_t >(rows) * cols;
   if (!dynamic && count > capacity)
   {
     std::cerr << "Matrix does not fit into the fixed array\n";
@@ -50,7 +50,7 @@ int main(int argc, char* argv[])
   }
 
   int fixed[capacity];
-  std::unique_ptr<int[]> storage;
+  std::unique_ptr< int[] > storage;
   if (dynamic)
   {
     try
@@ -63,7 +63,7 @@ int main(int argc, char* argv[])
       return 2;
     }
   }
-  int* arr = dynamic ? storage.get() : fixed;
+  int* const arr = dynamic ? storage.get() : fixed;
   if (!semenov::readMatrix(input, arr, count))
   {
     std::cerr << "Invalid input file format\n";

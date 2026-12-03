@@ -1,6 +1,6 @@
 #include "spiral.hpp"
 
-void semenov::subtractSpiral(int* arr, int rows, int cols)
+void semenov::subtractSpiral(int* const arr, int rows, int cols)
 {
   int top = 0;
   int bottom = rows - 1;
