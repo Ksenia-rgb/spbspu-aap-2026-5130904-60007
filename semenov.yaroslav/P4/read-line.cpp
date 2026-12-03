@@ -21,8 +21,8 @@ namespace semenov
     return input;
   }
 
-  std::istream& readLine(std::istream& input, std::unique_ptr<AsciiString[]>& words,
-      std::size_t& count, int (*isSeparator)(int))
+  std::istream& readLine(
+      std::istream& input, std::unique_ptr< AsciiString[] >& words, std::size_t& count, int (*const is_separator)(int))
   {
     words.reset();
     count = 0;
@@ -32,7 +32,7 @@ namespace semenov
     while (input.get(value) && value != '\n')
     {
       read = true;
-      if (!isSeparator(static_cast<unsigned char>(value)))
+      if (!is_separator(static_cast< unsigned char >(value)))
       {
         word.insert(word.size(), value);
       }

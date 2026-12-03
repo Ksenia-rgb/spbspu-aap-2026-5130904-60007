@@ -9,7 +9,7 @@ int main()
 {
   try
   {
-    std::unique_ptr<semenov::AsciiString[]> words;
+    std::unique_ptr< semenov::AsciiString[] > words;
     std::size_t count = 0;
     if (!semenov::readLine(std::cin, words, count, std::isspace))
     {
@@ -21,7 +21,7 @@ int main()
     char result[resultSize] = {};
     for (std::size_t i = 0; i < count; ++i)
     {
-      std::cout << semenov::collectLetters(words[i].c_str(), second, result) << '\n';
+      std::cout << semenov::collectLetters(words[i].cStr(), second, result) << '\n';
     }
   }
   catch (const std::bad_alloc&)

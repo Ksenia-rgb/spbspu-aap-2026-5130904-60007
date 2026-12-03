@@ -84,7 +84,7 @@ namespace semenov
     return data_ ? data_.get() : "";
   }
 
-  const char* AsciiString::c_str() const noexcept
+  const char* AsciiString::cStr() const noexcept
   {
     return data();
   }

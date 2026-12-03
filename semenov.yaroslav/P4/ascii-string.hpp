@@ -20,11 +20,11 @@ namespace semenov
     char& operator[](std::size_t index) noexcept;
     const char& operator[](std::size_t index) const noexcept;
     const char* data() const noexcept;
-    const char* c_str() const noexcept;
+    const char* cStr() const noexcept;
     std::size_t size() const noexcept;
 
   private:
-    std::unique_ptr<char[]> data_;
+    std::unique_ptr< char[] > data_;
     std::size_t size_ = 0;
     std::size_t capacity_ = 0;
 
