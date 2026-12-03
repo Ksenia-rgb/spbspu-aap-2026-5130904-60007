@@ -35,9 +35,7 @@ public:
   IncSeqCounter():
     count_{zero_count},
     total_seen_{zero_count},
-    prev_{end_marker}
-  {
-  }
+    prev_{end_marker} {}
 
 private:
   std::size_t count_;
@@ -64,7 +62,7 @@ private:
   }
 };
 
-void free_props(ISeqProperty* const* props, std::size_t n)
+void freeProps(ISeqProperty* const* props, std::size_t n)
 {
   if (!props)
   {
@@ -88,7 +86,7 @@ int main()
   catch (const std::exception& e)
   {
     std::cerr << "Cannot create property: " << e.what() << "\n";
-    free_props(props, prop_count);
+    freeProps(props, prop_count);
     return 1;
   }
 
@@ -109,7 +107,7 @@ int main()
   if (!found_zero)
   {
     std::cerr << "Invalid input sequence\n";
-    free_props(props, prop_count);
+    freeProps(props, prop_count);
     return 1;
   }
 
@@ -127,7 +125,7 @@ int main()
   }
 
   std::cout << answer << "\n";
-  free_props(props, prop_count);
+  freeProps(props, prop_count);
 
   if (has_error)
   {
