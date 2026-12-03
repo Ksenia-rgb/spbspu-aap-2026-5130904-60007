@@ -29,13 +29,14 @@ int main()
   semenov::CompositeShape figures;
   figures.append(rectangle);
   semenov::PolymorphicCompositeShape inner;
-  inner.append(ellipse);
-  inner.append(rectangle);
+  inner.merge(rectangle);
+  inner.premerge(ellipse);
+  inner.mergeAt(0, inner.first());
 
   semenov::PolymorphicCompositeShape outer;
   outer.append(diamond);
-  outer.append(static_cast<const semenov::Shape&>(inner));
-  figures.append(static_cast<const semenov::Shape&>(outer));
+  outer.append(static_cast< const semenov::Shape& >(inner));
+  figures.append(static_cast< const semenov::Shape& >(outer));
 
   std::cout << "Before scaling:\n";
   semenov::printFigures(figures);

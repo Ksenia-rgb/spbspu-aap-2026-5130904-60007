@@ -8,7 +8,8 @@ namespace semenov
 {
   namespace
   {
-    bool contains(const std::shared_ptr<Shape>& figure, const std::shared_ptr<Shape>* entries, std::size_t size)
+    bool contains(
+        const std::shared_ptr< Shape >& figure, const std::shared_ptr< Shape >* const entries, std::size_t size)
     {
       for (std::size_t i = 0; i < size; ++i)
       {
@@ -64,7 +65,7 @@ namespace semenov
   {
     for (std::size_t i = 0; i < size_; ++i)
     {
-      const auto* nested = dynamic_cast<const CompositeShape*>(figures_[i].get());
+      const auto* const nested = dynamic_cast< const CompositeShape* >(figures_[i].get());
       if (nested && (nested == &other || nested->owns(other)))
       {
         return true;
@@ -108,15 +109,15 @@ namespace semenov
     }
     if (other.empty())
     {
-      return 0;
+      return unique ? merge() : 0;
     }
-    if (other.size_ > std::numeric_limits<std::size_t>::max() - size_)
+    if (other.size_ > std::numeric_limits< std::size_t >::max() - size_)
     {
       throw std::length_error("Too many figures");
     }
 
-    std::unique_ptr<Figure[]> next(new Figure[size_ + other.size_]);
-    std::unique_ptr<Figure[]> copies(clone ? new Figure[other.size_] : nullptr);
+    std::unique_ptr< Figure[] > next(new Figure[size_ + other.size_]);
+    const std::unique_ptr< Figure[] > copies(clone ? new Figure[other.size_] : nullptr);
     for (std::size_t i = 0; i < index; ++i)
     {
       next[i] = figures_[i];
@@ -157,7 +158,7 @@ namespace semenov
     const std::size_t duplicates = other.size_ - added;
     figures_ = std::move(next);
     size_ += added;
-    return duplicates;
+    return duplicates + (unique ? merge() : 0);
   }
 
   void CompositeShape::add(std::size_t index, const Shape& figure)
@@ -281,7 +282,7 @@ namespace semenov
     return insertFigure(index, figure, true);
   }
 
-  std::pair<CompositeShape, std::size_t> CompositeShape::mergeAt(std::size_t index, const Shape& figure) const
+  std::pair< CompositeShape, std::size_t > CompositeShape::mergeAt(std::size_t index, const Shape& figure) const
   {
     CompositeShape result = snapshot();
     const std::size_t duplicates = result.insertFigure(index, figure, true);
@@ -293,7 +294,7 @@ namespace semenov
     return insert(index, other, true, this != &other);
   }
 
-  std::pair<CompositeShape, std::size_t> CompositeShape::mergeAt(std::size_t index, const CompositeShape& other) const
+  std::pair< CompositeShape, std::size_t > CompositeShape::mergeAt(std::size_t index, const CompositeShape& other) const
   {
     CompositeShape result = snapshot();
     const std::size_t duplicates = result.insert(index, other, true, false);
@@ -314,7 +315,7 @@ namespace semenov
     return duplicates;
   }
 
-  std::pair<CompositeShape, std::size_t> CompositeShape::mergeAt(std::size_t index, CompositeShape&& other) const
+  std::pair< CompositeShape, std::size_t > CompositeShape::mergeAt(std::size_t index, CompositeShape&& other) const
   {
     CompositeShape result(*this);
     CompositeShape source = other.snapshot();
@@ -344,7 +345,7 @@ namespace semenov
     return mergeAt(size_, figure);
   }
 
-  std::pair<CompositeShape, std::size_t> CompositeShape::merge(const Shape& figure) const
+  std::pair< CompositeShape, std::size_t > CompositeShape::merge(const Shape& figure) const
   {
     return mergeAt(size_, figure);
   }
@@ -354,7 +355,7 @@ namespace semenov
     return mergeAt(size_, other);
   }
 
-  std::pair<CompositeShape, std::size_t> CompositeShape::merge(const CompositeShape& other) const
+  std::pair< CompositeShape, std::size_t > CompositeShape::merge(const CompositeShape& other) const
   {
     return mergeAt(size_, other);
   }
@@ -364,7 +365,7 @@ namespace semenov
     return mergeAt(size_, std::move(other));
   }
 
-  std::pair<CompositeShape, std::size_t> CompositeShape::merge(CompositeShape&& other) const
+  std::pair< CompositeShape, std::size_t > CompositeShape::merge(CompositeShape&& other) const
   {
     return mergeAt(size_, std::move(other));
   }
@@ -374,7 +375,7 @@ namespace semenov
     return mergeAt(0, figure);
   }
 
-  std::pair<CompositeShape, std::size_t> CompositeShape::premerge(const Shape& figure) const
+  std::pair< CompositeShape, std::size_t > CompositeShape::premerge(const Shape& figure) const
   {
     return mergeAt(0, figure);
   }
@@ -384,7 +385,7 @@ namespace semenov
     return mergeAt(0, other);
   }
 
-  std::pair<CompositeShape, std::size_t> CompositeShape::premerge(const CompositeShape& other) const
+  std::pair< CompositeShape, std::size_t > CompositeShape::premerge(const CompositeShape& other) const
   {
     return mergeAt(0, other);
   }
@@ -394,7 +395,7 @@ namespace semenov
     return mergeAt(0, std::move(other));
   }
 
-  std::pair<CompositeShape, std::size_t> CompositeShape::premerge(CompositeShape&& other) const
+  std::pair< CompositeShape, std::size_t > CompositeShape::premerge(CompositeShape&& other) const
   {
     return mergeAt(0, std::move(other));
   }
@@ -417,7 +418,7 @@ namespace semenov
     return duplicates;
   }
 
-  std::pair<CompositeShape, std::size_t> CompositeShape::merge() const
+  std::pair< CompositeShape, std::size_t > CompositeShape::merge() const
   {
     CompositeShape result(*this);
     const std::size_t duplicates = result.merge();

@@ -37,25 +37,25 @@ namespace semenov
     void preappend(CompositeShape&& other);
     CompositeShape preappend(CompositeShape&& other) const;
     std::size_t mergeAt(std::size_t index, const Shape& figure);
-    std::pair<CompositeShape, std::size_t> mergeAt(std::size_t index, const Shape& figure) const;
+    std::pair< CompositeShape, std::size_t > mergeAt(std::size_t index, const Shape& figure) const;
     std::size_t mergeAt(std::size_t index, const CompositeShape& other);
-    std::pair<CompositeShape, std::size_t> mergeAt(std::size_t index, const CompositeShape& other) const;
+    std::pair< CompositeShape, std::size_t > mergeAt(std::size_t index, const CompositeShape& other) const;
     std::size_t mergeAt(std::size_t index, CompositeShape&& other);
-    std::pair<CompositeShape, std::size_t> mergeAt(std::size_t index, CompositeShape&& other) const;
+    std::pair< CompositeShape, std::size_t > mergeAt(std::size_t index, CompositeShape&& other) const;
     std::size_t merge(const Shape& figure);
-    std::pair<CompositeShape, std::size_t> merge(const Shape& figure) const;
+    std::pair< CompositeShape, std::size_t > merge(const Shape& figure) const;
     std::size_t merge(const CompositeShape& other);
-    std::pair<CompositeShape, std::size_t> merge(const CompositeShape& other) const;
+    std::pair< CompositeShape, std::size_t > merge(const CompositeShape& other) const;
     std::size_t merge(CompositeShape&& other);
-    std::pair<CompositeShape, std::size_t> merge(CompositeShape&& other) const;
+    std::pair< CompositeShape, std::size_t > merge(CompositeShape&& other) const;
     std::size_t premerge(const Shape& figure);
-    std::pair<CompositeShape, std::size_t> premerge(const Shape& figure) const;
+    std::pair< CompositeShape, std::size_t > premerge(const Shape& figure) const;
     std::size_t premerge(const CompositeShape& other);
-    std::pair<CompositeShape, std::size_t> premerge(const CompositeShape& other) const;
+    std::pair< CompositeShape, std::size_t > premerge(const CompositeShape& other) const;
     std::size_t premerge(CompositeShape&& other);
-    std::pair<CompositeShape, std::size_t> premerge(CompositeShape&& other) const;
+    std::pair< CompositeShape, std::size_t > premerge(CompositeShape&& other) const;
     std::size_t merge() noexcept;
-    std::pair<CompositeShape, std::size_t> merge() const;
+    std::pair< CompositeShape, std::size_t > merge() const;
 
     Shape& first();
     const Shape& first() const;
@@ -74,8 +74,8 @@ namespace semenov
     bool empty() const noexcept;
 
   private:
-    using Figure = std::shared_ptr<Shape>;
-    std::unique_ptr<Figure[]> figures_;
+    using Figure = std::shared_ptr< Shape >;
+    std::unique_ptr< Figure[] > figures_;
     CompositeShape snapshot() const;
     bool owns(const CompositeShape& other) const noexcept;
     std::size_t insertFigure(std::size_t index, const Shape& figure, bool unique);
