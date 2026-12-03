@@ -134,7 +134,6 @@ namespace semenov
 
       if (clone)
       {
-        // Keep repeated entries pointing to one clone inside the copy.
         for (std::size_t j = 0; j < i; ++j)
         {
           if (other.figures_[j] == figure)
