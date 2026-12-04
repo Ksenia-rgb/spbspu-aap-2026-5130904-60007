@@ -35,8 +35,7 @@ public:
     count_{zero_count},
     total_seen_{zero_count},
     prev_{end_marker}
-  {
-  }
+  {}
 
 private:
   std::size_t count_;
@@ -134,4 +133,3 @@ int main()
   }
   return 0;
 }
-
