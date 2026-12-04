@@ -1,6 +1,5 @@
 #include <cstddef>
 #include <iostream>
-#include <limits>
 #include <stdexcept>
 
 namespace
