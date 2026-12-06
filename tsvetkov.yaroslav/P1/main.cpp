@@ -1,74 +1,86 @@
+#include <cstddef>
 #include <iostream>
 #include <stdexcept>
 
 namespace tsvetkov
 {
-  struct Max
+  struct ISeqProperty
   {
-    int value;
-    bool has_value;
-
-    Max():
-      value(0),
-      has_value(false)
-    {}
-
-    void operator()(int next)
-    {
-      if (!has_value || next > value)
-      {
-        value = next;
-        has_value = true;
-      }
-    }
-
     int operator()() const
     {
-      if (!has_value)
+      return result();
+    }
+
+    void operator()(int i)
+    {
+      next(i);
+    }
+
+    virtual ~ISeqProperty() = default;
+
+  private:
+    virtual int result() const = 0;
+    virtual void next(int i) = 0;
+  };
+
+  struct Max: ISeqProperty
+  {
+    int value = 0;
+    bool ready = false;
+
+  private:
+    int result() const override
+    {
+      if (!ready)
       {
         throw std::logic_error("Последовательность пуста");
       }
       return value;
     }
-  };
 
-  struct SubMax
-  {
-    Max max;
-    int value;
-    bool has_value;
-
-    SubMax():
-      value(0),
-      has_value(false)
-    {}
-
-    void operator()(int next)
+    void next(int i) override
     {
-      if (!max.has_value)
+      if (!ready || i > value)
       {
-        max(next);
-      }
-      else if (next > max.value)
-      {
-        value = max.value;
-        has_value = true;
-        max(next);
-      }
-      else if (!has_value || next > value)
-      {
-        value = next;
-        has_value = true;
+        value = i;
+        ready = true;
       }
     }
+  };
 
-    int operator()() const
+  struct SubMax: ISeqProperty
+  {
+    Max max;
+    int value = 0;
+    bool ready = false;
+
+  private:
+    int result() const override
     {
-      if (!has_value)
+      if (!ready)
       {
         throw std::logic_error("Последовательность слишком короткая");
       }
       return value;
+    }
+
+    void next(int i) override
+    {
+      if (!max.ready)
+      {
+        max(i);
+      }
+      else if (i > max.value)
+      {
+        value = max.value;
+        ready = true;
+        max(i);
+      }
+      else if (!ready || i > value)
+      {
+        value = i;
+        ready = true;
+      }
     }
   };
 }
@@ -76,24 +88,35 @@ namespace tsvetkov
 int main()
 {
   tsvetkov::SubMax sub_max;
+  constexpr std::size_t n = 1;
+  tsvetkov::ISeqProperty* const props[n] = {&sub_max};
+
   int value = 0;
   while ((std::cin >> value) && (value != 0))
   {
-    sub_max(value);
+    for (std::size_t i = 0; i < n; i++)
+    {
+      (*props[i])(value);
+    }
   }
   if (!std::cin)
   {
     std::cerr << "Некорректные входные данные\n";
     return 1;
   }
-  try
+
+  int code = 0;
+  for (std::size_t i = 0; i < n; i++)
   {
-    std::cout << sub_max() << "\n";
+    try
+    {
+      std::cout << (*props[i])() << "\n";
+    }
+    catch (const std::logic_error& e)
+    {
+      std::cerr << e.what() << "\n";
+      code = 2;
+    }
   }
-  catch (const std::logic_error& e)
-  {
-    std::cerr << e.what() << "\n";
-    return 2;
-  }
-  return 0;
+  return code;
 }
