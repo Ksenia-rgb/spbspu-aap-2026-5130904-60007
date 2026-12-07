@@ -11,7 +11,7 @@ namespace shulutkova
       int found = 0;
       for (size_t j = 0; str2[j] != '\0'; ++j)
       {
-        if (std::tolower((unsigned char)str1[i]) == std::tolower((unsigned char)str2[j]))
+        if (std::tolower(static_cast< unsigned char >(str1[i])) == std::tolower(static_cast< unsigned char >(str2[j])))
         {
           found = 1;
           break;
