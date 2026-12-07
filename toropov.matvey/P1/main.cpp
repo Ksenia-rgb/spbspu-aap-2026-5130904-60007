@@ -5,29 +5,29 @@ int main()
 {
   int curr = 0;
   int prev = 0;
-  std::size_t curLen = 0;
-  std::size_t maxLen = 0;
+  std::size_t cur_len = 0;
+  std::size_t max_len = 0;
 
   while (std::cin >> curr)
   {
     if (curr == 0)
     {
-      std::cout << maxLen << '\n';
+      std::cout << max_len << '\n';
       return 0;
     }
 
-    if (curLen != 0 && curr <= prev)
+    if (cur_len != 0 && curr <= prev)
     {
-      ++curLen;
+      ++cur_len;
     }
     else
     {
-      curLen = 1;
+      cur_len = 1;
     }
 
-    if (curLen > maxLen)
+    if (cur_len > max_len)
     {
-      maxLen = curLen;
+      max_len = cur_len;
     }
     prev = curr;
   }
