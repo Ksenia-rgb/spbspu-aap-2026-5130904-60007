@@ -6,7 +6,6 @@
 #include <cstddef>
 #include <istream>
 
-
 bool readMatrix(std::istream & input, int * matrix, std::size_t count)
 {
   for (std::size_t i = 0; i < count; ++i)
@@ -77,10 +76,10 @@ int main(int argc, char * argv[])
     std::cerr << "Invalid matrix dimensions\n";
     return 2;
   }
-  const auto maxSize = std::numeric_limits<std::size_t>::max() / sizeof(int);
-  if (static_cast<unsigned long long>(r) > maxSize ||
-      static_cast<unsigned long long>(c) > maxSize ||
-      (c != 0 && static_cast<unsigned long long>(r) > maxSize / c))
+  const auto max_size = std::numeric_limits<std::size_t>::max() / sizeof(int);
+  if (static_cast<unsigned long long>(r) > max_size ||
+      static_cast<unsigned long long>(c) > max_size ||
+      (c != 0 && static_cast<unsigned long long>(r) > max_size / c))
   {
     std::cerr << "Matrix is too large\n";
     return 2;
