@@ -59,4 +59,9 @@ namespace sapozhkov
     c_.x = centr.x + (c_.x - centr.x) * k;
     c_.y = centr.y + (c_.y - centr.y) * k;
   }
+
+  Shape* Triangle::clone() const
+  {
+    return new Triangle(*this);
+  }
 }

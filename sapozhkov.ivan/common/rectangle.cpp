@@ -31,4 +31,9 @@ namespace sapozhkov
     rect_.width = rect_.width * k;
     rect_.height = rect_.height * k;
   }
+
+  Shape* Rectangle::clone() const
+  {
+    return new Rectangle(*this);
+  }
 }
