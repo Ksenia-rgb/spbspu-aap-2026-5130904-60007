@@ -35,4 +35,8 @@ namespace kugushev
     xdiag_ *= factor;
     ydiag_ *= factor;
   }
+  Shape* Diamond::clone() const
+  {
+    return new Diamond(*this);
+  }
 }

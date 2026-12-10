@@ -3,23 +3,23 @@
 
 #include "shape.hpp"
 
-namespace kugushev
+namespace geom
 {
   class Diamond: public Shape
   {
   public:
-    Diamond(point_t centr, double xdiag, double ydiag);
+    Diamond(const point_t & pos, double diagonal_x, double diagonal_y);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
-    void move(point_t point) override;
+    void move(const point_t & pos) override;
     void move(double dx, double dy) override;
     void scale(double factor) override;
 
   private:
-    point_t centr_;
-    double xdiag_;
-    double ydiag_;
+    point_t pos_;
+    double diagonal_x_;
+    double diagonal_y_;
   };
 }
 
