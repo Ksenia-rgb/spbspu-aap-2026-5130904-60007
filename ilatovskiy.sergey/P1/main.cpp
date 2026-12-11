@@ -1,5 +1,6 @@
 #include <iostream>
-int checkout(int number, char *status, int elem) {
+int checkout(int number, char *status, int elem)
+{
   if (number == 0 and elem < 4) {
     *status = '2';
     std::cerr << "введено недостаточно элементов\n";
@@ -8,7 +9,8 @@ int checkout(int number, char *status, int elem) {
   }
   return 0;
 }
-int main() {
+int main()
+{
   int n1 = 0;
   int n2 = 0;
   int n3 = 0;
