@@ -34,4 +34,9 @@ namespace sapozhkov
     rx_ = rx_ * k;
     ry_ = ry_ * k;
   }
+
+  Shape* Ellipse::clone() const
+  {
+    return new Ellipse(*this);
+  }
 }

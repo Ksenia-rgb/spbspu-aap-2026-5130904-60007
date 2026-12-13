@@ -1,6 +1,6 @@
-#include "triangle.hpp"
-#include "ellipse.hpp"
-#include "rectangle.hpp"
+#include "../common/triangle.hpp"
+#include "../common/ellipse.hpp"
+#include "../common/rectangle.hpp"
 
 #include <iostream>
 #include <cstddef>
