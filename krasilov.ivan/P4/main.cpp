@@ -1,77 +1,34 @@
-#include <cctype>
-#include <iostream>
-#include <new>
+#include "ascii_string.hpp"
+#include "digits_variant.hpp"
+#include "io_words.hpp"
 
-namespace digits
-{
-  int hasRepeatingDigits(const char *str);
-}
+#include <cstddef>
+#include <iostream>
 
 int main()
 {
-  const int INITIAL_CAPACITY = 16;
-  int cap = INITIAL_CAPACITY;
-  char *buffer = new (std::nothrow) char[cap];
-  if (buffer == nullptr)
+  std::size_t count{0};
+  bool mem_err{false};
+  krasilov::AsciiString * const words{krasilov::readWords(std::cin, krasilov::isSpaceDelimiter, count, mem_err)};
+  if (mem_err)
   {
-    std::cerr << "Out of memory!" << '\n';
+    std::cerr << "Out of memory!\n";
     return 1;
   }
-  int k = 0;
-  char g{};
-  while (std::cin.get(g) && g != '\n')
+  if (count == 0)
   {
-    if (k == cap - 1)
-    {
-      cap *= 2;
-      char *const new_buffer = new (std::nothrow) char[cap];
-      if (new_buffer == nullptr)
-      {
-        std::cerr << "Out of memory!" << '\n';
-        delete[] buffer;
-        return 1;
-      }
-      for (int i = 0; i < k; i++)
-      {
-        new_buffer[i] = buffer[i];
-      }
-      delete[] buffer;
-      buffer = new_buffer;
-    }
-    buffer[k] = g;
-    k++;
-  }
-  if (k == 0)
-  {
-    std::cerr << "Empty input!" << '\n';
-    delete[] buffer;
+    std::cerr << "Empty input!\n";
+    krasilov::freeWords(words, count);
     return 1;
   }
-  buffer[k] = '\0';
-  std::cout << digits::hasRepeatingDigits(buffer) << '\n';
-  delete[] buffer;
-  return 0;
-}
 
-int digits::hasRepeatingDigits(const char *str)
-{
-  if (str == nullptr)
+  int seen_digits[10]{};
+  for (std::size_t i{0}; i < count; ++i)
   {
-    std::cerr << "Null pointer!" << '\n';
-    return 0;
+    const int res{krasilov::hasRepeatingDigits(words[i].c_str(), seen_digits, words[i].size())};
+    std::cout << res << '\n';
   }
-  int blok[10]{};
-  for (int i = 0; str[i] != '\0'; i++)
-  {
-    if (std::isdigit(str[i]))
-    {
-      const int d = str[i] - '0';
-      if (blok[d])
-      {
-        return 1;
-      }
-      blok[d] = 1;
-    }
-  }
+
+  krasilov::freeWords(words, count);
   return 0;
 }
