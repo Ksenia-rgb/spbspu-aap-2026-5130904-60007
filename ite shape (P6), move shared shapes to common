@@ -1,0 +1,370 @@
+[33me292ee2[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mkrasilov.ivan/P6[m[33m, [m[1;31morigin/krasilov.ivan/P6[m[33m)[m Rename composite_shape.hpp to composite-shape.hpp
+[33m5186ec1[m Rename composite_shape.cpp to composite-shape.cpp
+[33md985de9[m Add CompositeShape class implementation
+[33m1981de6[m Add CompositeShape class definition
+[33m7a62d57[m Add main.cpp for composite shape operations
+[33m9703739[m Merge pull request #143 from leviakk-ds/volkova.daria/P5
+[33mfc9c944[m Merge pull request #142 from waelm606/kugushev.denis/P6
+[33m2ec35e0[m Merge pull request #139 from weiryg/himich.daniil/P5
+[33m24cd2f4[m Add P5
+[33m51812d6[m Add P5
+[33m31fc250[m Add P5
+[33me61c428[m CG fix
+[33m4f2c619[m Add P6
+[33m40c3ba4[m Add P5
+[33mcd6353a[m Merge pull request #134 from leviakk-ds/volkova.daria/P4
+[33mcecf0d8[m Merge pull request #136 from issvaap/sapozhkov.ivan/P6
+[33m8393352[m P6
+[33m4bd6a33[m P6
+[33m2e1e9cb[m P6
+[33m4bf7a8b[m init
+[33m5d10844[m init
+[33m23511c7[m init
+[33m1d5dd83[m init
+[33m351bb67[m init
+[33m05af8e0[m init
+[33med14cc8[m init
+[33m7533d58[m Add P4
+[33m30bef1d[m Merge pull request #132 from StyrmAn-ysa/shepelev.andrey/P5
+[33me28f917[m Merge pull request #131 from long-long-signed/master
+[33mcfb730b[m Merge pull request #127 from SanyaPudge53/shibaev.aleksandr/P6
+[33ma719ecc[m Merge pull request #125 from soplin127/sopin.vadim/P5
+[33mc98fb80[m Merge pull request #124 from Yi-Sang-can-fly/krasilov.ivan/P5
+[33m550a636[m Merge pull request #111 from 00leme7/hounnou.evanh/P5
+[33m1fc6c11[m fixed cg 2
+[33m195699f[m fixed cg
+[33m0db4860[m first fix
+[33mceed026[m initial commit P5
+[33m2fcb7b2[m Remove forbidden comments
+[33m591afae[m Apply project clang-format configuration
+[33m4bea0d5[m Apply clang-format to P5 files
+[33m7316be9[m P3 init
+[33mcb5c170[m fix square header formatting
+[33m8271552[m cg fix
+[33m84f75a5[m content fix
+[33m13f50f4[m P6 Initial commit
+[33m8f766e5[m Remove comments from header guards
+[33m3563b91[m Simplify width and height validation in Rectangle
+[33m4f04fd3[m Update main.cpp
+[33m52bd277[m Update main.cpp
+[33m0f0512a[m Refactor constants and improve shape initialization
+[33mb72e0f6[m Refactor main.cpp for improved readability and safety
+[33mbbf9b10[m fix: use lower_case naming for variables in P5
+[33mcd9ba9a[m feat: add P5 shapes (Rectangle, Triangle, Ellipse)
+[33m4c40045[m Rename base-tapes to base-types.hpp
+[33mfeb3827[m Rename main,cpp to main.cpp
+[33mf156c12[m Add base types for point and rectangle structures
+[33m08e0fcf[m Add Shape class interface definition
+[33m4eeb43a[m Add shape classes and main function for area calculations
+[33mc65fddc[m Merge pull request #91 from ashulutkova/master
+[33md4e85fc[m Lab3
+[33m36d0c4e[m lab3
+[33maf9b96e[m Lab3
+[33md8dd7cf[m Lab3
+[33m827cdfb[m Merge pull request #123 from Ksenia-rgb/master_extra
+[33m88bc06b[m try P1 extra task with mock code to check workflow
+[33m71d07b8[m Merge pull request #116 from issvaap/sapozhkov.ivan/P5
+[33m43aede5[m Merge pull request #114 from durvi13/tsvetkov.yaroslav/P6
+[33m3fb530e[m Lab3
+[33mc5fd2f1[m Lab3
+[33m8fd1020[m Merge branch 'master' of github.com:Ksenia-rgb/spbspu-aap-2026-5130904-60007
+[33m565a38c[m fix algorithm for def parentheses style
+[33m9825034[m Fix cf
+[33m15d1db4[m P5
+[33mdf11a78[m P5
+[33m13b4fbd[m P5
+[33m9da3bf7[m Revert "P5"
+[33ma46ea90[m P5
+[33mdefaecf[m Fix P6 cg
+[33mf6c83b7[m Merge remote-tracking branch 'upstream/master' into tsvetkov.yaroslav/P6
+[33mf155225[m P6
+[33m320f4a8[m Lab3
+[33m7b1fbfd[m Lab3
+[33m9b2a570[m Lab3
+[33mae67551[m Fix P5 coding style
+[33mc87e205[m Merge pull request #112 from Sergey-Ilatovskiy/master
+[33me48e6b0[m Merge branch 'Ksenia-rgb:master' into master
+[33mfb4d15a[m Merge pull request #100 from weiryg/himich.daniil/P4
+[33m46cf97d[m Fix2
+[33m0227ca5[m Fix P5 coding style
+[33m314fa02[m Complete lab P5
+[33md250aaf[m Merge pull request #110 from m1z1an/semenov.yaroslav/P6
+[33m6013e70[m Merge pull request #109 from dayerteq9freak/baskakov.daniil/P5
+[33m8d1b958[m Fix P6 cg
+[33m04d9caa[m complete P6
+[33m44c422e[m Print initial shapes before input
+[33m19fb974[m Implement geometric shapes hierarchy for P5
+[33mab598ed[m Merge pull request #108 from m1z1an/semenov.yaroslav/P5
+[33mdfb93ef[m Merge pull request #107 from durvi13/tsvetkov.yaroslav/P5
+[33m098f285[m Fix cg error again
+[33mc3fd389[m fix cg error
+[33mcc5f559[m fix new error
+[33m67dee3f[m fix hpp codes
+[33mef458ac[m Complete P5
+[33m8254c49[m P5
+[33m77f42ab[m Merge pull request #105 from SanyaPudge53/shibaev.aleksandr/P5
+[33mda9ba1b[m cg fix
+[33m9825c44[m rectangle.hpp fix2
+[33mb8a749d[m rectangle.hpp fix
+[33m331854d[m cg fix for hpp files
+[33mcf7f857[m pragma once fix
+[33m90841e0[m P5 Initial commit
+[33m67138d0[m Lab3 fixed cg
+[33m041ecff[m Merge pull request #103 from qwweqqrt/brattsev.vyacheslav/P4
+[33me3029a7[m Update main4.cpp
+[33mc398649[m Update main3.cpp
+[33m1d52a2b[m Merge branch 'Ksenia-rgb:master' into brattsev.vyacheslav/P4
+[33m70ee982[m Merge pull request #104 from sadiylmn/yilman.sadi/P4
+[33me17c3fd[m Fix P4: handle empty input
+[33mb7181ad[m Add P4
+[33md308a72[m Merge branch 'Ksenia-rgb:master' into brattsev.vyacheslav/P4
+[33m7603a63[m Update main4.cpp
+[33m153cfc1[m Merge pull request #101 from blantik-c/chinikov.semyon/P4
+[33mda1bc07[m Fixed nullptr check
+[33m8fc9f66[m Merge branch 'Ksenia-rgb:master' into chinikov.semyon/P4
+[33md235c13[m Merge pull request #102 from waelm606/P5
+[33mc38897e[m Update main4.cpp
+[33m08ccaf8[m Update2 main.cpp
+[33mc5138a0[m Update main.cpp
+[33mb5be3e1[m Update main.cpp
+[33m2fb21e3[m Update main.cpp
+[33m05b4afa[m Update main3.cpp
+[33m88ca015[m Update main3.cpp
+[33m473e223[m Update2 main.cpp
+[33mc73891f[m Update main.cpp
+[33mf1b54cd[m Delete brattsev.vyacheslav/P3  directory
+[33m85f9d32[m Update main.cpp
+[33mbeecf54[m CL fix
+[33m15a9014[m add P5
+[33m7727955[m Merge pull request #99 from sinandevret/devret.sinan/P4
+[33ma8a981c[m Fixed cg P4
+[33mf9a6197[m Add P4 lab
+[33m6439f79[m Fix P4 CI failures
+[33m0e645f1[m Merge pull request #98 from Invincible-web/master
+[33m2a32a9c[m P4_v12
+[33m117ef20[m P4_v11
+[33m9b6f6d7[m P4_v10
+[33m2808034[m Fix 1
+[33m5c3810d[m Add P4
+[33m80fc848[m Merge pull request #96 from waelm606/P4
+[33m15df467[m add nullptr check
+[33m9d4a371[m Lab3
+[33m4e3383b[m Lab3
+[33m10e1ff9[m Lab3
+[33m0baa084[m Lab3
+[33mc39a341[m Merge branch 'master' of https://github.com/ashulutkova/spbspu-aap-2026-5130904-60007
+[33m9d466bc[m Merge branch 'Ksenia-rgb:master' into master
+[33mb3e9443[m Lab3
+[33mcac69c3[m Add P4 FRQ-TOP
+[33m4b4fcd1[m P4_v9
+[33m97e843c[m P4_v7
+[33m6dbc065[m P4_v7
+[33m6eac9e8[m P4_v6
+[33m34ba162[m P4_v5
+[33mb19bf8f[m P4_v4
+[33m1133779[m P4_v3
+[33mf0eaeb6[m P4_v2
+[33m7e065e0[m P4_v1
+[33m94923fe[m Merge pull request #93 from 00leme7/hounnou.evanh/P4
+[33m66c97a6[m fix backward comptability
+[33m1e16150[m Merge pull request #97 from Yi-Sang-can-fly/krasilov.ivan/P4
+[33m0b453af[m Update main.cpp
+[33m09ac607[m Update main.cpp
+[33m7e3256d[m Update main.cpp
+[33m02f855a[m[33m ([m[1;32mkrasilov.ivan/P4[m[33m)[m P4: remove .idea, fix line endings
+[33m60d02bc[m P4: remove .idea, fix line endings
+[33mfd266b2[m P4
+[33mad0f21c[m Update main.cpp
+[33m6a174b7[m Merge branch 'Ksenia-rgb:master' into krasilov.ivan/P4
+[33m69300cd[m Update main.cpp
+[33m400b431[m Update main.cpp
+[33mb420d59[m Update main.cpp
+[33ma8595da[m Update main.cpp
+[33m052ddc5[m Fix cg
+[33m9d1e457[m Update main.cpp
+[33mf39f4b6[m Merge pull request #94 from issvaap/sapozhkov.ivan/P4
+[33mcdf5f95[m Add P4 main.cpp
+[33m253b5c8[m fix after rev
+[33m6be312f[m Fix P4
+[33m1e07e47[m Add P4
+[33m05eef17[m Merge branch 'Ksenia-rgb:master' into kakaxa-lend-pro-patch-1
+[33ma2fa9bc[m[33m ([m[1;32mkakaxa-lend-pro-patch-1[m[33m)[m Merge branch 'kakaxa-lend-pro-patch-1' of https://github.com/Yi-Sang-can-fly/spbspu-aap-2026-5130904-60007 into kakaxa-lend-pro-patch-1
+[33mb0f07c1[m Merge pull request #62 from 00leme7/hounnou.evanh/P3
+[33ma1b2726[m P4: repeating digits
+[33md67e64e[m Move opening brace to the next line
+[33mfc6090c[m fix CG
+[33m3802810[m fix end lines
+[33mad3f271[m P4
+[33md7be098[m P4
+[33m2d4542f[m Replace magic numbers with constants
+[33m9a040df[m Add P4 lab for hounnou.evanh
+[33m2527663[m Merge pull request #92 from m1z1an/semenov.yaroslav/P4
+[33m74eabd7[m corrected P4 again
+[33m8b41cbb[m corrected P4
+[33mf49f025[m Add P4 labwork
+[33m54e3182[m Lab3
+[33m4f9799b[m Merge branch 'master' of https://github.com/ashulutkova/spbspu-aap-2026-5130904-60007
+[33m96962ec[m Lab3
+[33mdcb9220[m Merge pull request #84 from qwweqqrt/brattsev.vyacheslav/P3
+[33mfe41483[m Update main.cpp
+[33md27e419[m Update main.cpp
+[33m8656dff[m Update main.cpp
+[33m1188441[m Rename functions to follow camelCase convention
+[33m72b92d4[m Merge branch 'Ksenia-rgb:master' into brattsev.vyacheslav/P3
+[33m0b2ed25[m Update main.cpp
+[33m7bf2006[m Merge pull request #81 from ashulutkova/master
+[33md68405e[m Merge pull request #90 from dayerteq9freak/baskakov.daniil/P4
+[33maba5c72[m Merge branch 'Ksenia-rgb:master' into master
+[33m5041acb[m Lab1
+[33m80ba4cd[m Fixed CG
+[33mc362c6d[m Added empty string at the end of the file
+[33m931d088[m Add P4
+[33m3e231c0[m init commit
+[33m8f2551b[m Merge pull request #86 from soplin127/sopin.vadim/P4
+[33mc5d1826[m fix: check pointer argument for nullptr in hasRep
+[33m3556f14[m Merge pull request #89 from sadiylmn/yilman.sadi/P3
+[33ma11b576[m Fix P3: check pointers for nullptr
+[33mf65e37a[m Merge pull request #87 from SanyaPudge53/shibaev.aleksandr/P4
+[33m71978f8[m Added nullptr pointer check
+[33m3d73c6b[m Add P3
+[33m9e05e54[m Merge pull request #82 from durvi13/tsvetkov.yaroslav/P4
+[33mfceb7bb[m Fix P4.4
+[33m9360b17[m Fix P4.3
+[33m7a6bc33[m cg update
+[33mdb6262f[m Merge branch 'Ksenia-rgb:master' into sopin.vadim/P4
+[33m7084e5a[m P4 cg fix
+[33m56f02b8[m P4 Done
+[33m5dcc21c[m update
+[33m8ffffc8[m add p4
+[33m4394ddf[m Fix P4.2
+[33m886d555[m Merge pull request #83 from StyrmAn-ysa/shepelev.andrey/P4
+[33m5d8b6a3[m full fixed i hope
+[33m8d90fcb[m Update main4.cpp
+[33mf4bb810[m Update main3.cpp
+[33macbe72f[m Update2 main.cpp
+[33ma945894[m Update main.cpp
+[33m7266cd4[m Add P3 clean
+[33m0afbe21[m Merge pull request #78 from Anna15770/ivanova.anna/P3
+[33mb9e7732[m fixed input error
+[33mb335ef3[m initial commit P4
+[33m0e99e71[m P3_28
+[33m62621d1[m P3_27
+[33m5cd5430[m P3_26
+[33mf171ba9[m Fix P4
+[33mc98fdc1[m P3_25
+[33mf8adca4[m Add P4
+[33m0f6d06d[m Merge branch 'master' of github.com:Ksenia-rgb/spbspu-aap-2026-5130904-60007
+[33m4871dd5[m update config
+[33me6448f2[m P3_24
+[33md71beef[m P3_23
+[33mb3899be[m P3_22
+[33ma87dc0e[m P3_21
+[33m6e1e3f3[m Lab1
+[33m5099641[m Fixed P1
+[33m8b8bdc1[m P3_20
+[33ma731441[m P3_19
+[33m79fc03b[m P3_18
+[33mda50845[m P3_17
+[33mcb6c950[m P3_16
+[33m9426673[m P3_15
+[33m9b6adcc[m P3_13
+[33m7d93650[m P3_12
+[33m4edfca3[m P3_11
+[33m7ad5141[m Merge pull request #70 from leviakk-ds/volkova.daria/P3
+[33m1dde8cf[m changed P3
+[33m0badf8f[m changed P3
+[33m2cdd132[m changed P3
+[33m14c8591[m Merge branch 'master' of github.com:Ksenia-rgb/spbspu-aap-2026-5130904-60007
+[33m4bc38e6[m rm misc include check, move cg 48 to carefull points
+[33mbf50edc[m Merge pull request #74 from sinandevret/devret.sinan/P3
+[33ma33bbc8[m Merge pull request #80 from miratmuha/mirat.mukhametdinov/P3
+[33m145e4f7[m P3_10
+[33mdf13578[m P3_9
+[33mdd00ec5[m P3_8
+[33m03fcd3a[m P3_7
+[33m626d682[m fix cg
+[33m9dbb3d6[m P3_6
+[33m253a4d9[m fix cg
+[33m0bdb3d4[m Исправления для варианта 10 P3
+[33m0f91f49[m fix cg
+[33m872d69d[m fix cg
+[33m8f56f5b[m P3_5
+[33mde74cc7[m fix cg
+[33mca42509[m P3_4
+[33m0f86332[m fix
+[33m38208a4[m fix main test
+[33mebee840[m init commit
+[33mefdd021[m Исправления для варианта 10 P3
+[33mcc8a73a[m Merge pull request #76 from Invincible-web/master
+[33m1d000ac[m Поменял формат, должно сработать
+[33m8b2cc71[m Merge pull request #79 from qwweqqrt/brattsev.vyacheslav/P1
+[33m32cc0b5[m Merge pull request #77 from durvi13/tsvetkov.yaroslav/P3
+[33mf9e6b49[m Убрал 5-ю строчку
+[33m3c5ae9a[m P3_3
+[33m2396419[m P3_2
+[33m5580262[m Update main.cpp
+[33mf08bc39[m complete
+[33md18ef96[m Fix P3
+[33m433a9fa[m P3_1
+[33m96f5ab3[m Add P3: matrix layer increment
+[33m4b1bad8[m P3
+[33m703a823[m clang-format fixes
+[33me424bf9[m clang-format fixes
+[33mb72eff2[m Fix bag
+[33ma227c6b[m Fix bag
+[33m1299f8d[m Fix bag
+[33mc8dfd7d[m Fix clang-format and clang-tidy errors in P3
+[33m8a32037[m P3
+[33mc1a398e[m Merge pull request #75 from issvaap/Sapozhkov.ivan/P3
+[33mc97ffa0[m Fix
+[33mf1552f2[m Исправил пробелы
+[33m89ed18d[m P3
+[33mff4f675[m fix CG
+[33mfa42330[m fix const
+[33m3bd2f16[m P3
+[33m036b6d5[m Реализовать вариант 10 для P3
+[33meb3ffe3[m complete
+[33m5878795[m complete
+[33m9fe89b2[m complete
+[33md7d3531[m complete
+[33m73894a6[m complete
+[33mcfe71a8[m Merge pull request #69 from blantik-c/chinikov.semyon/P3
+[33mcfb2cc0[m Merge pull request #71 from m1z1an/semenov.yaroslav/P3
+[33mbbfb23d[m Merge pull request #72 from weiryg/himich.daniil/P3
+[33ma29428f[m Merge pull request #73 from SanyaPudge53/shibaev.aleksandr/P3
+[33m993143a[m complete
+[33mbee2173[m complete
+[33m5b0cba8[m complete
+[33mfdd97a3[m complete
+[33m02a5af5[m complete
+[33mfa7c662[m P3 Done
+[33m480dfee[m P3 version1
+[33m7598064[m Fix P3 formatting and lint errors
+[33m7df17cb[m Add P3 labwork
+[33m28a509e[m Add P3 labwork
+[33me0e290c[m Add P3 labwork
+[33mabc7861[m complete
+[33mde42be3[m complete
+[33m53c6bf3[m P3 compl
+[33m9ef767e[m Merge remote-tracking branch 'origin/master' into chinikov.semyon/P3
+[33md411108[m P3 solution
+[33mb4cdb5b[m Merge pull request #68 from soplin127/sopin.vadim/P3
+[33mb607dc8[m Merge pull request #67 from StyrmAn-ysa/shepelev.andrey/P3
+[33m5ebcb61[m Merge pull request #65 from Yi-Sang-can-fly/master
+[33ma2c398d[m Merge pull request #64 from waelm606/P3
+[33m6c3c61f[m Merge pull request #60 from sadiylmn/yilman.sadi/P1
+[33m09e97e0[m fix P3
+[33mcaf2de4[m commit P3
+[33m0f94543[m Add P3
+[33m161135f[m fixed P3 2
+[33me8357b3[m fixed P3 1
+[33mc62ad24[m fixed P3
+[33me693bdb[m initial commit P3
+[33m8279905[m CG fix
+[33m53de1a1[m CL and acceptance fix
+[33mf67237e[m P3 solution
+[33m753c122[m main.cpp
+[33mb9f54b5[m main.cpp
+[33m3f17a36[m Add P3 lab for hounnou.evanh
+[33m09086f0[m Add P1
+[33m617d536[m commit
