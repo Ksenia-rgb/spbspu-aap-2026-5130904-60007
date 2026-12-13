@@ -12,7 +12,7 @@
 
 namespace krasilov
 {
-  int parseMode(const char * s)
+  int parseMode(const char * const s)
   {
     if ((s[0] == '1' || s[0] == '2') && (s[1] == '\0'))
     {
@@ -21,7 +21,7 @@ namespace krasilov
     return 0;
   }
 
-  int process(std::istream & in, const char * out_name, Elem * data, std::size_t rows, std::size_t cols)
+  int process(std::istream & in, const char * const out_name, Elem * const data, std::size_t rows, std::size_t cols)
   {
     if (!readElements(in, data, rows * cols))
     {

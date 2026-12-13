@@ -4,7 +4,7 @@
 
 namespace krasilov
 {
-  int hasRepeatingDigits(const char * str, int * scratch10, std::size_t max_len) noexcept
+  int hasRepeatingDigits(const char * const str, int * const scratch10, std::size_t max_len) noexcept
   {
     if (str == nullptr || scratch10 == nullptr)
     {

@@ -9,11 +9,11 @@ namespace krasilov
     constexpr std::size_t DEFAULT_CAP = 16;
   }
 
-  AsciiString::AsciiString() :
+  AsciiString::AsciiString():
     AsciiString(DEFAULT_CAP)
   {}
 
-  AsciiString::AsciiString(std::size_t initial_cap) :
+  AsciiString::AsciiString(std::size_t initial_cap):
     data_(nullptr),
     size_(0),
     cap_(initial_cap == 0 ? DEFAULT_CAP : initial_cap)
@@ -25,7 +25,7 @@ namespace krasilov
     }
   }
 
-  AsciiString::AsciiString(const AsciiString & other) :
+  AsciiString::AsciiString(const AsciiString & other):
     data_(nullptr),
     size_(other.size_),
     cap_(other.cap_)
@@ -43,7 +43,7 @@ namespace krasilov
     }
   }
 
-  AsciiString::AsciiString(AsciiString && other) noexcept :
+  AsciiString::AsciiString(AsciiString && other) noexcept:
     data_(other.data_),
     size_(other.size_),
     cap_(other.cap_)
@@ -206,7 +206,7 @@ namespace krasilov
     return data_[idx];
   }
 
-  const char * AsciiString::c_str() const noexcept
+  const char * AsciiString::cStr() const noexcept
   {
     return data_ == nullptr ? "" : data_;
   }

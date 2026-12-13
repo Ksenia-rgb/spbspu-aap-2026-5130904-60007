@@ -25,7 +25,7 @@ namespace krasilov
     char & operator[](std::size_t idx);
     const char & operator[](std::size_t idx) const;
 
-    const char * c_str() const noexcept;
+    const char * cStr() const noexcept;
     const char * data() const noexcept;
     std::size_t size() const noexcept;
     std::size_t capacity() const noexcept;

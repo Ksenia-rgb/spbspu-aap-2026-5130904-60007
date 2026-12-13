@@ -10,7 +10,7 @@ namespace krasilov
     return std::isspace(static_cast< unsigned char >(ch)) != 0;
   }
 
-  AsciiString * readWords(std::istream & in, bool (*is_delim)(char), std::size_t & out_count, bool & out_mem_err)
+  AsciiString *readWords(std::istream &in, bool (*const is_delim)(char), std::size_t &out_count, bool &out_mem_err)
   {
     out_count = 0;
     out_mem_err = false;
@@ -20,7 +20,7 @@ namespace krasilov
     }
 
     std::size_t words_cap{4};
-    AsciiString * words{new (std::nothrow) AsciiString[words_cap]};
+    AsciiString *words{new (std::nothrow) AsciiString[words_cap]};
     if (words == nullptr)
     {
       out_mem_err = true;
@@ -46,7 +46,7 @@ namespace krasilov
           if (out_count == words_cap)
           {
             const std::size_t next_cap{words_cap * 2};
-            AsciiString * const next_words{new (std::nothrow) AsciiString[next_cap]};
+            AsciiString *const next_words{new (std::nothrow) AsciiString[next_cap]};
             if (next_words == nullptr)
             {
               delete[] words;
@@ -85,7 +85,7 @@ namespace krasilov
       if (out_count == words_cap)
       {
         const std::size_t next_cap{words_cap * 2};
-        AsciiString * const next_words{new (std::nothrow) AsciiString[next_cap]};
+        AsciiString *const next_words{new (std::nothrow) AsciiString[next_cap]};
         if (next_words == nullptr)
         {
           delete[] words;
@@ -108,7 +108,7 @@ namespace krasilov
     return words;
   }
 
-  void freeWords(AsciiString * words, std::size_t count)
+  void freeWords(AsciiString const *const words, std::size_t count)
   {
     (void)count;
     delete[] words;

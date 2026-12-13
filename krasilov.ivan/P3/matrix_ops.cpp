@@ -5,7 +5,7 @@
 
 namespace krasilov
 {
-  bool readElements(std::istream & in, Elem * data, std::size_t n)
+  bool readElements(std::istream & in, Elem * const data, std::size_t n)
   {
     for (std::size_t i{0}; i < n; ++i)
     {
@@ -20,7 +20,7 @@ namespace krasilov
     return in.eof();
   }
 
-  void applySpiralStep(Elem * m, std::size_t rows, std::size_t cols)
+  void applySpiralStep(Elem * const m, std::size_t rows, std::size_t cols)
   {
     if ((rows == 0) || (cols == 0) || (m == nullptr))
     {
@@ -72,7 +72,7 @@ namespace krasilov
     }
   }
 
-  void printMatrix(std::ostream & out, const Elem * m, std::size_t rows, std::size_t cols)
+  void printMatrix(std::ostream & out, const Elem * const m, std::size_t rows, std::size_t cols)
   {
     out << rows << ' ' << cols;
     for (std::size_t i{0}; i < rows * cols; ++i)

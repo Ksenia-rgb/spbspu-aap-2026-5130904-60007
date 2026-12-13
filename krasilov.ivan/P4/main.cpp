@@ -25,7 +25,7 @@ int main()
   int seen_digits[10]{};
   for (std::size_t i{0}; i < count; ++i)
   {
-    const int res{krasilov::hasRepeatingDigits(words[i].c_str(), seen_digits, words[i].size())};
+    const int res{krasilov::hasRepeatingDigits(words[i].data(), seen_digits, words[i].size())};
     std::cout << res << '\n';
   }
 
