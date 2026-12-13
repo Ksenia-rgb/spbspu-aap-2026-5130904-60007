@@ -2,7 +2,7 @@
 #include <new>
 #include <iostream>
 #include <cstddef>
-#include <string>
+#include "ascii-string.hpp"
 
 namespace shibaev {
   const std::size_t alphabet_size = 26;
@@ -13,37 +13,32 @@ namespace shibaev {
 
 int main()
 {
-  std::string *source = nullptr;
+  shibaev::AsciiString source;
 
   try {
-    source = new std::string;
-    if (!(std::getline(std::cin, *source))) {
+    if (!(shibaev::getline(std::cin, source))) {
       std::cerr << "Invalid input\n";
-      delete source;
       return shibaev::error_code;
     }
   } catch (const std::bad_alloc &) {
     std::cerr << "Memory allocation failed\n";
-    delete source;
     return shibaev::error_code;
   }
 
-  const std::size_t count = shibaev::distinctLetters(source->c_str());
+  const std::size_t count = shibaev::distinctLetters(source.data());
 
   std::cout << count << '\n';
   std::cout.flush();
 
   if (!std::cout) {
     std::cerr << "Output error\n";
-    delete source;
     return shibaev::error_code;
   }
 
-  delete source;
   return 0;
 }
 
-std::size_t shibaev::distinctLetters(const char *str)
+std::size_t shibaev::distinctLetters(const char *const str)
 {
   if (str == nullptr) {
     return 0;
