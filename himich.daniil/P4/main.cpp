@@ -13,13 +13,13 @@ int main()
       std::cerr << "Empty input\n";
       return 1;
     }
-  } catch (const std::bad_alloc&) {
+  } catch (const std::bad_alloc &) {
     std::cerr << "Unable to allocate dynamic memory\n";
     return 1;
   }
 
   char result[himich::top_size + 1] = {};
-  himich::getFrequentTop(result, input_str.c_str());
+  himich::getFrequentTop(result, input_str.cStr());
 
   std::cout << result << '\n';
   return 0;

@@ -22,7 +22,7 @@ namespace himich {
     void insert(std::size_t pos, char ch);
     void erase(std::size_t pos, std::size_t count = 1);
 
-    const char* c_str() const noexcept;
+    const char* cStr() const noexcept;
     char* data() noexcept;
     const char* data() const noexcept;
 

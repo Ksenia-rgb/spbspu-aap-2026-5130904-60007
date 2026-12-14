@@ -93,8 +93,9 @@ void himich::String::insert(std::size_t pos, char ch)
   if (pos > size_) {
     throw std::out_of_range("Insert position is out of range");
   }
+  constexpr std::size_t initial_capacity = 16;
   if (size_ + 1 >= capacity_) {
-    reserve(capacity_ == 0 ? 16 : capacity_ * 2);
+    reserve(capacity_ == 0 ? initial_capacity : capacity_ * 2);
   }
   for (std::size_t i = size_; i > pos; --i) {
     data_[i] = data_[i - 1];
@@ -121,7 +122,7 @@ void himich::String::erase(std::size_t pos, std::size_t count)
   size_ -= count;
 }
 
-const char* himich::String::c_str() const noexcept
+const char* himich::String::cStr() const noexcept
 {
   return (data_ == nullptr) ? "" : data_;
 }
@@ -155,7 +156,7 @@ void himich::String::swap(String& other) noexcept
 
 void himich::String::reserve(std::size_t new_capacity)
 {
-  char* new_data = new char[new_capacity];
+  char* const new_data = new char[new_capacity];
   for (std::size_t i = 0; i < size_; ++i) {
     new_data[i] = data_[i];
   }
@@ -167,7 +168,7 @@ void himich::String::reserve(std::size_t new_capacity)
 
 std::istream& himich::getline(std::istream& in, String& str)
 {
-  std::istream::sentry sentry(in, true);
+  const std::istream::sentry sentry(in, true);
   if (!sentry) {
     return in;
   }
