@@ -4,6 +4,19 @@
 
 namespace krasilov {
 
+  namespace {
+
+    bool addIncrement(Elem & value, const Elem amount, const Elem max_value)
+    {
+      if (value > max_value - amount) {
+        return false;
+      }
+      value += amount;
+      return true;
+    }
+
+  }
+
   bool transform(Elem * const matrix, const std::size_t rows, const std::size_t cols)
   {
     if (rows == 0 || cols == 0) {
@@ -17,19 +30,10 @@ namespace krasilov {
     Elem increment = 1;
     const Elem max_value = std::numeric_limits< Elem >::max();
 
-    const auto add_increment = [max_value](Elem & value, const Elem amount)
-      {
-        if (value > max_value - amount) {
-          return false;
-        }
-        value += amount;
-        return true;
-      };
-
     while (top <= bottom && left <= right) {
       for (long long i = top; i <= bottom; ++i) {
         const std::size_t index = static_cast< std::size_t >(i) * cols + static_cast< std::size_t >(left);
-        if (!add_increment(matrix[index], increment)) {
+        if (!addIncrement(matrix[index], increment, max_value)) {
           return false;
         }
         ++increment;
@@ -41,7 +45,7 @@ namespace krasilov {
 
       for (long long j = left; j <= right; ++j) {
         const std::size_t index = static_cast< std::size_t >(bottom) * cols + static_cast< std::size_t >(j);
-        if (!add_increment(matrix[index], increment)) {
+        if (!addIncrement(matrix[index], increment, max_value)) {
           return false;
         }
         ++increment;
@@ -53,7 +57,7 @@ namespace krasilov {
 
       for (long long i = bottom; i >= top; --i) {
         const std::size_t index = static_cast< std::size_t >(i) * cols + static_cast< std::size_t >(right);
-        if (!add_increment(matrix[index], increment)) {
+        if (!addIncrement(matrix[index], increment, max_value)) {
           return false;
         }
         ++increment;
@@ -65,7 +69,7 @@ namespace krasilov {
 
       for (long long j = right; j >= left; --j) {
         const std::size_t index = static_cast< std::size_t >(top) * cols + static_cast< std::size_t >(j);
-        if (!add_increment(matrix[index], increment)) {
+        if (!addIncrement(matrix[index], increment, max_value)) {
           return false;
         }
         ++increment;
