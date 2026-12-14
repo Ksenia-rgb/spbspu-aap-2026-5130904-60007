@@ -93,25 +93,22 @@ int main()
 
   try {
     props[0] = new baskakov::LocMin();
+    baskakov::ISeqProperty& loc_min = *(props[0]);
 
     int next = 0;
     while (std::cin >> next && next != 0) {
-      for (std::size_t i = 0; i < props_count; ++i) {
-        (*props[i])(next);
-      }
+      loc_min(next);
     }
 
     if (!std::cin) {
       std::cerr << "Invalid input\n";
       exit_code = 1;
     } else {
-      for (std::size_t i = 0; i < props_count; ++i) {
-        try {
-          std::cout << (*props[i])() << "\n";
-        } catch (const std::logic_error&) {
-          std::cerr << "No data\n";
-          exit_code = 2;
-        }
+      try {
+        std::cout << loc_min() << "\n";
+      } catch (const std::logic_error&) {
+        std::cerr << "No data\n";
+        exit_code = 2;
       }
     }
   } catch (...) {
