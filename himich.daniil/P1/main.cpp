@@ -1,7 +1,7 @@
-#include <iostream>
-#include <stdexcept>
-#include <new>
 #include <cstddef>
+#include <iostream>
+#include <new>
+#include <stdexcept>
 
 struct ISeqProperty
 {
@@ -66,12 +66,12 @@ void CountAfterMax::next(int i)
 
 int main()
 {
-  ISeqProperty * prop = nullptr;
+  ISeqProperty* prop = nullptr;
   int status = 0;
   try
   {
     prop = new CountAfterMax;
-    ISeqProperty & count_after_max = *prop;
+    ISeqProperty& count_after_max = *prop;
     int number = 0;
 
     while ((std::cin >> number) && (number != 0))
@@ -89,12 +89,12 @@ int main()
       std::cout << count_after_max() << '\n';
     }
   }
-  catch (const std::logic_error & e)
+  catch (const std::logic_error& e)
   {
     std::cerr << e.what() << '\n';
     status = 2;
   }
-  catch (const std::bad_alloc &)
+  catch (const std::bad_alloc&)
   {
     std::cerr << "Out of memory\n";
     status = 3;
