@@ -3,55 +3,72 @@
 #include <stdexcept>
 
 namespace baskakov {
-struct SeqCounter {
-  SeqCounter();
-  void operator()(int next);
-  std::size_t operator()() const;
+  struct SeqCounter {
+    SeqCounter();
+    void operator()(int next);
+    std::size_t operator()() const;
+  private:
+    std::size_t count_;
+  };
 
-private:
-  std::size_t count_;
-};
+  struct ISeqProperty {
+    std::size_t operator()() const;
+    void operator()(int i);
+    virtual ~ISeqProperty() = default;
+  private:
+    virtual std::size_t result() const = 0;
+    virtual void next(int i) = 0;
+  };
 
-struct ISeqProperty {
-  std::size_t operator()() const;
-  void operator()(int i);
-  virtual ~ISeqProperty() = default;
+  struct LocMin final: ISeqProperty {
+    LocMin();
+  private:
+    static constexpr std::size_t window = 3;
+    SeqCounter counter_;
+    int prev_;
+    int curr_;
+    std::size_t min_count_;
 
-private:
-  virtual std::size_t result() const = 0;
-  virtual void next(int i) = 0;
-};
+    std::size_t result() const override;
+    void next(int next) override;
+  };
+}
 
-struct LocMin final : ISeqProperty {
-  LocMin();
+baskakov::SeqCounter::SeqCounter():
+  count_(0)
+{}
 
-private:
-  static constexpr std::size_t window_ = 3;
-  SeqCounter counter_;
-  int prev_;
-  int curr_;
-  std::size_t min_count_;
+void baskakov::SeqCounter::operator()(int)
+{
+  ++count_;
+}
 
-  std::size_t result() const override;
-  void next(int next) override;
-};
-} // namespace baskakov
+std::size_t baskakov::SeqCounter::operator()() const
+{
+  return count_;
+}
 
-baskakov::SeqCounter::SeqCounter() : count_(0) {}
+std::size_t baskakov::ISeqProperty::operator()() const
+{
+  return result();
+}
 
-void baskakov::SeqCounter::operator()(int) { ++count_; }
+void baskakov::ISeqProperty::operator()(int i)
+{
+  next(i);
+}
 
-std::size_t baskakov::SeqCounter::operator()() const { return count_; }
+baskakov::LocMin::LocMin():
+  counter_(),
+  prev_(0),
+  curr_(0),
+  min_count_(0)
+{}
 
-std::size_t baskakov::ISeqProperty::operator()() const { return result(); }
-
-void baskakov::ISeqProperty::operator()(int i) { next(i); }
-
-baskakov::LocMin::LocMin() : counter_(), prev_(0), curr_(0), min_count_(0) {}
-
-void baskakov::LocMin::next(int next) {
+void baskakov::LocMin::next(int next)
+{
   counter_(next);
-  if (counter_() >= window_) {
+  if (counter_() >= window) {
     if (curr_ < next && curr_ < prev_) {
       ++min_count_;
     }
@@ -60,16 +77,18 @@ void baskakov::LocMin::next(int next) {
   curr_ = next;
 }
 
-std::size_t baskakov::LocMin::result() const {
+std::size_t baskakov::LocMin::result() const
+{
   if (counter_() == 0) {
     throw std::logic_error("No data");
   }
   return min_count_;
 }
 
-int main() {
+int main()
+{
   constexpr std::size_t props_count = 1;
-  baskakov::ISeqProperty *props[props_count] = {nullptr};
+  baskakov::ISeqProperty* props[props_count] = {nullptr};
   int exit_code = 0;
 
   try {
@@ -89,7 +108,7 @@ int main() {
       for (std::size_t i = 0; i < props_count; ++i) {
         try {
           std::cout << (*props[i])() << "\n";
-        } catch (const std::logic_error &) {
+        } catch (const std::logic_error&) {
           std::cerr << "No data\n";
           exit_code = 2;
         }
