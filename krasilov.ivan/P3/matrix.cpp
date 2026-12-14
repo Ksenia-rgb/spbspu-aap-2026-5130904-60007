@@ -29,8 +29,8 @@ namespace krasilov {
     out << '\n';
   }
 
-  int process(std::istream & in, const char * const out_name, Elem * const data,
-              const std::size_t rows, const std::size_t cols, const MatrixTransform transform)
+  int process(std::istream & in, const char * const out_name, Elem * const data, const std::size_t rows,
+      const std::size_t cols, const MatrixTransform transform)
   {
     if (!readElements(in, data, rows * cols)) {
       std::cerr << "Incorrect matrix" << '\n';
