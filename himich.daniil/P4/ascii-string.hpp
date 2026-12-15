@@ -27,6 +27,7 @@ namespace himich {
     const char* data() const noexcept;
 
     std::size_t size() const noexcept;
+    std::size_t capacity() const noexcept;
     bool empty() const noexcept;
     void swap(String& other) noexcept;
 
@@ -38,7 +39,7 @@ namespace himich {
     void reserve(std::size_t new_capacity);
   };
 
-  std::istream& getline(std::istream& in, String& str);
+  std::istream& getWord(std::istream& in, String& str, bool (*isDelimiter)(char));
 }
 
 #endif
