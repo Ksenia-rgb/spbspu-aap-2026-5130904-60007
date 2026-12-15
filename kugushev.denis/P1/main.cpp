@@ -8,7 +8,7 @@ int main()
   kugushev::Run even_run;
   kugushev::Prop& property = even_run;
   const char* error = nullptr;
-  for (int current = 0; ; )
+  for (int current = 0;;)
   {
     if (!(std::cin >> current))
     {
