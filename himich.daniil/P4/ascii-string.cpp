@@ -174,7 +174,7 @@ void himich::String::reserve(std::size_t new_capacity)
   capacity_ = new_capacity;
 }
 
-std::istream& himich::getWord(std::istream& in, String& str, bool (*isDelimiter)(char))
+std::istream& himich::getWord(std::istream& in, String& str, bool (*is_delimiter)(char))
 {
   const std::istream::sentry sentry(in, true);
   if (!sentry) {
@@ -187,7 +187,7 @@ std::istream& himich::getWord(std::istream& in, String& str, bool (*isDelimiter)
     if (ch == '\n') {
       break;
     }
-    found = !isDelimiter(ch);
+    found = !is_delimiter(ch);
   }
   if (!found) {
     in.setstate(std::ios::failbit);
@@ -201,7 +201,7 @@ std::istream& himich::getWord(std::istream& in, String& str, bool (*isDelimiter)
       in.unget();
       break;
     }
-    if (isDelimiter(ch)) {
+    if (is_delimiter(ch)) {
       break;
     }
     tmp.insert(tmp.size(), ch);

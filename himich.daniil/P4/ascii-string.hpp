@@ -39,7 +39,7 @@ namespace himich {
     void reserve(std::size_t new_capacity);
   };
 
-  std::istream& getWord(std::istream& in, String& str, bool (*isDelimiter)(char));
+  std::istream& getWord(std::istream& in, String& str, bool (*is_delimiter)(char));
 }
 
 #endif
