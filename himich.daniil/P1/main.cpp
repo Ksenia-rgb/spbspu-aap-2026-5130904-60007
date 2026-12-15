@@ -1,67 +1,62 @@
-#include <iostream>
-#include <stdexcept>
 #include <cstddef>
+#include <iostream>
+#include <new>
+#include <stdexcept>
 
-struct MaxValue
+struct ISeqProperty
 {
-  MaxValue();
-  void operator()(int next);
-  int operator()() const;
-  bool empty() const;
+  virtual ~ISeqProperty() = default;
+  size_t operator()() const;
+  void operator()(int i);
 private:
+  virtual size_t result() const = 0;
+  virtual void next(int i) = 0;
+};
+
+size_t ISeqProperty::operator()() const
+{
+  return result();
+}
+
+void ISeqProperty::operator()(int i)
+{
+  next(i);
+}
+
+struct CountAfterMax final: ISeqProperty
+{
+  CountAfterMax();
+private:
+  size_t result() const override;
+  void next(int i) override;
+
   int max_;
+  size_t count_;
   bool has_elements_;
 };
 
-MaxValue::MaxValue():
+CountAfterMax::CountAfterMax():
   max_(0),
+  count_(0),
   has_elements_(false)
 {}
 
-void MaxValue::operator()(int next)
-{
-  if (!has_elements_ || (next > max_))
-  {
-    max_ = next;
-    has_elements_ = true;
-  }
-}
-
-int MaxValue::operator()() const
+size_t CountAfterMax::result() const
 {
   if (!has_elements_)
   {
     throw std::logic_error("Sequence is too short");
   }
-  return max_;
+  return count_;
 }
 
-bool MaxValue::empty() const
+void CountAfterMax::next(int i)
 {
-  return !has_elements_;
-}
-
-struct CountAfterMax
-{
-  CountAfterMax();
-  void operator()(int next);
-  size_t operator()() const;
-private:
-  MaxValue max_;
-  size_t count_;
-};
-
-CountAfterMax::CountAfterMax():
-  max_(),
-  count_(0)
-{}
-
-void CountAfterMax::operator()(int next)
-{
-  if (max_.empty() || (next > max_()))
+  if (!has_elements_ || (i > max_))
   {
-    max_(next);
+    max_ = i;
     count_ = 0;
+    has_elements_ = true;
   }
   else
   {
@@ -69,39 +64,41 @@ void CountAfterMax::operator()(int next)
   }
 }
 
-size_t CountAfterMax::operator()() const
-{
-  if (max_.empty())
-  {
-    throw std::logic_error("Sequence is too short");
-  }
-  return count_;
-}
-
 int main()
 {
-  CountAfterMax counter;
-  int number = 0;
-
-  while ((std::cin >> number) && (number != 0))
-  {
-    counter(number);
-  }
-
-  if (std::cin.fail())
-  {
-    std::cerr << "Invalid input\n";
-    return 1;
-  }
-
+  ISeqProperty* prop = nullptr;
+  int status = 0;
   try
   {
-    std::cout << counter() << '\n';
+    prop = new CountAfterMax;
+    ISeqProperty& count_after_max = *prop;
+    int number = 0;
+
+    while ((std::cin >> number) && (number != 0))
+    {
+      count_after_max(number);
+    }
+
+    if (std::cin.fail())
+    {
+      std::cerr << "Invalid input\n";
+      status = 1;
+    }
+    else
+    {
+      std::cout << count_after_max() << '\n';
+    }
   }
-  catch (const std::logic_error & e)
+  catch (const std::logic_error& e)
   {
     std::cerr << e.what() << '\n';
-    return 2;
+    status = 2;
   }
-  return 0;
+  catch (const std::bad_alloc&)
+  {
+    std::cerr << "Out of memory\n";
+    status = 3;
+  }
+  delete prop;
+  return status;
 }
