@@ -209,7 +209,7 @@ const char& baskakov::AsciiString::at(std::size_t index) const
   return data_[index];
 }
 
-const char* baskakov::AsciiString::c_str() const noexcept
+const char* baskakov::AsciiString::cStr() const noexcept
 {
   return data_ != nullptr ? data_ : "";
 }
@@ -229,7 +229,7 @@ void baskakov::AsciiString::swap(AsciiString& other) noexcept
 std::istream& baskakov::readLine(std::istream& in, AsciiString& str, char delim)
 {
   str.clear();
-  std::istream::sentry guard(in, true);
+  const std::istream::sentry guard(in, true);
   if (!guard) {
     return in;
   }
@@ -261,7 +261,7 @@ char* baskakov::readLine(std::istream& in)
   readLine(in, temp);
   const std::size_t len = temp.size();
   char* const buffer = new char[len + 1];
-  const char* const src = temp.c_str();
+  const char* const src = temp.cStr();
   for (std::size_t i = 0; i <= len; ++i) {
     buffer[i] = src[i];
   }

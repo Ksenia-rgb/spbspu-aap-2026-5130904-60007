@@ -33,7 +33,7 @@ namespace baskakov {
     char& at(std::size_t index);
     const char& at(std::size_t index) const;
 
-    const char* c_str() const noexcept;
+    const char* cStr() const noexcept;
     const char* data() const noexcept;
 
     void swap(AsciiString& other) noexcept;

@@ -64,7 +64,7 @@ int main()
     }
 
     const baskakov::AsciiString result_str = baskakov::replaceSymbol(input_str, target_char, replacement_char);
-    std::cout << result_str.c_str() << '\n';
+    std::cout << result_str.cStr() << '\n';
     return 0;
   } catch (const std::bad_alloc&) {
     std::cerr << "Unable to allocate dynamic memory\n";
