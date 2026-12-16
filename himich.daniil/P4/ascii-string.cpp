@@ -94,8 +94,11 @@ void himich::String::insert(std::size_t pos, char ch)
     throw std::out_of_range("Insert position is out of range");
   }
   constexpr std::size_t initial_capacity = 16;
+  constexpr std::size_t growth_numerator = 3;
+  constexpr std::size_t growth_denominator = 2;
   if (size_ + 1 >= capacity_) {
-    reserve(capacity_ == 0 ? initial_capacity : capacity_ * 2);
+    const std::size_t grown = capacity_ * growth_numerator / growth_denominator;
+    reserve((capacity_ == 0) ? initial_capacity : grown);
   }
   for (std::size_t i = size_; i > pos; --i) {
     data_[i] = data_[i - 1];
@@ -142,6 +145,11 @@ std::size_t himich::String::size() const noexcept
   return size_;
 }
 
+std::size_t himich::String::capacity() const noexcept
+{
+  return capacity_;
+}
+
 bool himich::String::empty() const noexcept
 {
   return size_ == 0;
@@ -166,25 +174,40 @@ void himich::String::reserve(std::size_t new_capacity)
   capacity_ = new_capacity;
 }
 
-std::istream& himich::getline(std::istream& in, String& str)
+std::istream& himich::getWord(std::istream& in, String& str, bool (*is_delimiter)(char))
 {
   const std::istream::sentry sentry(in, true);
   if (!sentry) {
     return in;
   }
 
-  String tmp;
-  bool got_any = false;
   char ch = '\0';
-  while (in.get(ch)) {
-    got_any = true;
+  bool found = false;
+  while (!found && in.get(ch)) {
     if (ch == '\n') {
+      break;
+    }
+    found = !is_delimiter(ch);
+  }
+  if (!found) {
+    in.setstate(std::ios::failbit);
+    return in;
+  }
+
+  String tmp;
+  tmp.insert(tmp.size(), ch);
+  while (in.get(ch)) {
+    if (ch == '\n') {
+      in.unget();
+      break;
+    }
+    if (is_delimiter(ch)) {
       break;
     }
     tmp.insert(tmp.size(), ch);
   }
 
-  if (got_any && in.eof() && !in.bad()) {
+  if (in.eof() && !in.bad()) {
     in.clear(std::ios::eofbit);
   }
   str = std::move(tmp);
