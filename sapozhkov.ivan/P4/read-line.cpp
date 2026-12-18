@@ -31,15 +31,3 @@ char* sapozhkov::readLine(std::istream& in, size_t& size)
   str[size] = '\0';
   return str;
 }
-
-std::istream& sapozhkov::readLine(std::istream& in, AsciiString& str)
-{
-  str.clear();
-  char c = 0;
-  in >> std::noskipws;
-  while (in >> c && c != '\n')
-  {
-    str.pushBack(c);
-  }
-  return in;
-}

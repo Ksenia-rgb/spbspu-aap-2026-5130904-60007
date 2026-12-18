@@ -1,26 +1,28 @@
-#include <iostream>
-#include <new>
-#include "ascii-string.hpp"
 #include "has-same.hpp"
 #include "read-line.hpp"
+#include <iostream>
+#include <new>
 
 int main()
 {
   const char* const second = "abs";
-  sapozhkov::AsciiString str;
+  size_t size = 0;
+  char* str = nullptr;
   try
   {
-    sapozhkov::readLine(std::cin, str);
+    str = sapozhkov::readLine(std::cin, size);
   }
   catch (const std::bad_alloc&)
   {
     std::cerr << "Not enough memory" << '\n';
     return 1;
   }
-  if (str.empty() && std::cin.eof())
+  if (size == 0 && std::cin.eof())
   {
+    delete[] str;
     std::cerr << "No input\n";
     return 1;
   }
-  std::cout << sapozhkov::hasSame(str.cStr(), second) << '\n';
+  std::cout << sapozhkov::hasSame(str, second) << '\n';
+  delete[] str;
 }
