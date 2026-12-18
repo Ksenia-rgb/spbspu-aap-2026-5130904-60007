@@ -27,11 +27,14 @@ namespace sapozhkov
     const char* data() const noexcept;
     const char* cStr() const noexcept;
     size_t size() const noexcept;
+    size_t capacity() const noexcept;
     bool empty() const noexcept;
   private:
     char* data_;
     size_t size_;
+    size_t capacity_;
     void swap(AsciiString& other) noexcept;
+    void grow(size_t required);
   };
 }
 
