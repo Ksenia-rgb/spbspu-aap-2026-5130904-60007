@@ -3,7 +3,7 @@
 
 #include "shape.hpp"
 
-class Square : public Shape {
+class Square: public Shape {
 public:
   Square(double side, const point_t &center);
   static Square fromCorner(double side, const point_t &left_bottom);

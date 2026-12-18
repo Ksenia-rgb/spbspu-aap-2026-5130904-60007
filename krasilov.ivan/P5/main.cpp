@@ -7,57 +7,60 @@
 #include <iostream>
 
 namespace {
-const double half{0.5};
+  const double half{0.5};
 
-void isoScale(Shape &shape, const point_t &p, double k) {
-  const point_t before{shape.getFrameRect().pos};
-  shape.move(p);
-  shape.scale(k);
-  shape.move((before.x - p.x) * k, (before.y - p.y) * k);
-}
-
-rectangle_t totalFrame(const Shape *const *const shapes, std::size_t n) {
-  if (n == 0) {
-    return {0.0, 0.0, {0.0, 0.0}};
+  void isoScale(Shape &shape, const point_t &p, double k)
+  {
+    const point_t before{shape.getFrameRect().pos};
+    shape.move(p);
+    shape.scale(k);
+    shape.move((before.x - p.x) * k, (before.y - p.y) * k);
   }
-  const rectangle_t first{shapes[0]->getFrameRect()};
-  double left{first.pos.x - first.width * half};
-  double right{first.pos.x + first.width * half};
-  double bottom{first.pos.y - first.height * half};
-  double top{first.pos.y + first.height * half};
 
-  for (std::size_t i{1}; i < n; ++i) {
-    const rectangle_t r{shapes[i]->getFrameRect()};
-    left = std::min(left, r.pos.x - r.width * half);
-    right = std::max(right, r.pos.x + r.width * half);
-    bottom = std::min(bottom, r.pos.y - r.height * half);
-    top = std::max(top, r.pos.y + r.height * half);
+  rectangle_t totalFrame(const Shape *const *const shapes, std::size_t n)
+  {
+    if (n == 0) {
+      return {0.0, 0.0, {0.0, 0.0}};
+    }
+    const rectangle_t first{shapes[0]->getFrameRect()};
+    double left{first.pos.x - first.width * half};
+    double right{first.pos.x + first.width * half};
+    double bottom{first.pos.y - first.height * half};
+    double top{first.pos.y + first.height * half};
+
+    for (std::size_t i{1}; i < n; ++i) {
+      const rectangle_t r{shapes[i]->getFrameRect()};
+      left = std::min(left, r.pos.x - r.width * half);
+      right = std::max(right, r.pos.x + r.width * half);
+      bottom = std::min(bottom, r.pos.y - r.height * half);
+      top = std::max(top, r.pos.y + r.height * half);
+    }
+    return {right - left, top - bottom, {(left + right) * half, (bottom + top) * half}};
   }
-  return {right - left,
-          top - bottom,
-          {(left + right) * half, (bottom + top) * half}};
-}
 
-void printFrame(const rectangle_t &r) {
-  std::cout << "width=" << r.width << " height=" << r.height;
-  std::cout << " pos=(" << r.pos.x << ", " << r.pos.y << ")\n";
-}
-
-void report(const Shape *const *const shapes, std::size_t n) {
-  double sum{0.0};
-  for (std::size_t i{0}; i < n; ++i) {
-    const double area{shapes[i]->getArea()};
-    sum += area;
-    std::cout << "Shape " << i + 1 << ": area = " << area << ", frame: ";
-    printFrame(shapes[i]->getFrameRect());
+  void printFrame(const rectangle_t &r)
+  {
+    std::cout << "width=" << r.width << " height=" << r.height;
+    std::cout << " pos=(" << r.pos.x << ", " << r.pos.y << ")\n";
   }
-  std::cout << "Total area = " << sum << "\n";
-  std::cout << "Total frame: ";
-  printFrame(totalFrame(shapes, n));
-}
+
+  void report(const Shape *const *const shapes, std::size_t n)
+  {
+    double sum{0.0};
+    for (std::size_t i{0}; i < n; ++i) {
+      const double area{shapes[i]->getArea()};
+      sum += area;
+      std::cout << "Shape " << i + 1 << ": area = " << area << ", frame: ";
+      printFrame(shapes[i]->getFrameRect());
+    }
+    std::cout << "Total area = " << sum << "\n";
+    std::cout << "Total frame: ";
+    printFrame(totalFrame(shapes, n));
+  }
 } // namespace
 
-int main() {
+int main()
+{
   try {
     const double rect_width{4.0};
     const double rect_height{2.0};
