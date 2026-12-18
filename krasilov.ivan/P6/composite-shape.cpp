@@ -5,7 +5,7 @@
 #include <stdexcept>
 #include <utility>
 
-#include <shape-utils.hpp>
+#include "../common/shape-utils.hpp"
 
 #include <unordered_map>
 #include <unordered_set>

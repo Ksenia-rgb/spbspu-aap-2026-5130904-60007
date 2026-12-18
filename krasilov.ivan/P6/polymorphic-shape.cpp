@@ -1,7 +1,7 @@
 #include "polymorphic-shape.hpp"
 #include <stdexcept>
 #include <unordered_set>
-#include <shape-utils.hpp>
+#include "../common/shape-utils.hpp"
 
 namespace {
   template< class Operation >

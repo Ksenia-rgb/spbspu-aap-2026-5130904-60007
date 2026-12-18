@@ -4,7 +4,7 @@
 #include <cstddef>
 #include <memory>
 #include <utility>
-#include <shape.hpp>
+#include "../common/shape.hpp"
 
 class CompositeShape {
 public:
