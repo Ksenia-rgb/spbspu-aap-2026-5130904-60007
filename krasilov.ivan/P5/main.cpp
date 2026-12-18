@@ -57,7 +57,7 @@ namespace {
     std::cout << "Total frame: ";
     printFrame(totalFrame(shapes, n));
   }
-} // namespace
+}
 
 int main()
 {
