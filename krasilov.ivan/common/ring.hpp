@@ -3,8 +3,7 @@
 
 #include "shape.hpp"
 
-class Ring: public Shape
-{
+class Ring: public Shape {
 public:
   Ring(double outer_radius, double inner_radius, const point_t &center);
 

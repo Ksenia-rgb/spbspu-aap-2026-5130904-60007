@@ -7,8 +7,7 @@
 #include "../common/shape-utils.hpp"
 #include "../common/square.hpp"
 
-namespace
-{
+namespace {
   void printFrame(const rectangle_t& r)
   {
     std::cout << "width=" << r.width << " height=" << r.height;
@@ -18,8 +17,7 @@ namespace
   void report(Shape* const* const shapes, std::size_t n)
   {
     double sum{0.0};
-    for (std::size_t i{0}; i < n; ++i)
-    {
+    for (std::size_t i{0}; i < n; ++i) {
       const double area{shapes[i]->getArea()};
       sum += area;
       std::cout << "Shape " << i + 1 << ": area = " << area << ", frame: ";
@@ -33,8 +31,7 @@ namespace
 
 int main()
 {
-  try
-  {
+  try {
     const double rect_width{4.0};
     const double rect_height{2.0};
     const point_t rect_center{0.0, 0.0};
@@ -62,26 +59,21 @@ int main()
 
     point_t p{};
     double k{};
-    if (!(std::cin >> p.x >> p.y >> k))
-    {
+    if (!(std::cin >> p.x >> p.y >> k)) {
       std::cerr << "Unexpected input\n";
       return 1;
     }
-    if (k <= 0.0)
-    {
+    if (k <= 0.0) {
       std::cerr << "Scale factor must be positive\n";
       return 1;
     }
 
-    for (Shape* const shape : shapes)
-    {
+    for (Shape* const shape : shapes) {
       isoScale(shape, p, k);
     }
     std::cout << "After scaling:\n";
     report(shapes, shapes_count);
-  }
-  catch (const std::exception& e)
-  {
+  } catch (const std::exception& e) {
     std::cerr << e.what() << "\n";
     return 1;
   }

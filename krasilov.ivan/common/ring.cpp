@@ -3,8 +3,7 @@
 #include <cmath>
 #include <stdexcept>
 
-namespace
-{
+namespace {
   const double pi{std::acos(-1.0)};
   const double zero{0.0};
   const double two{2.0};
@@ -15,8 +14,7 @@ Ring::Ring(double outer_radius, double inner_radius, const point_t &center):
   inner_r_{inner_radius},
   center_{center}
 {
-  if (inner_radius <= zero || outer_radius <= inner_radius)
-  {
+  if (inner_radius <= zero || outer_radius <= inner_radius) {
     throw std::invalid_argument("Ring: need 0 < inner radius < outer radius");
   }
 }
@@ -44,8 +42,7 @@ void Ring::move(double dx, double dy)
 
 void Ring::scale(double k)
 {
-  if (k <= zero)
-  {
+  if (k <= zero) {
     throw std::invalid_argument("Ring: scale factor must be positive");
   }
   outer_r_ *= k;

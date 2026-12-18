@@ -2,8 +2,7 @@
 
 #include <stdexcept>
 
-namespace
-{
+namespace {
   const double zero{0.0};
 }
 
@@ -12,8 +11,7 @@ Rectangle::Rectangle(double width, double height, const point_t &center):
   height_{height},
   center_{center}
 {
-  if (width <= zero || height <= zero)
-  {
+  if (width <= zero || height <= zero) {
     throw std::invalid_argument("Rectangle: width and height must be positive");
   }
 }
@@ -41,8 +39,7 @@ void Rectangle::move(double dx, double dy)
 
 void Rectangle::scale(double k)
 {
-  if (k <= zero)
-  {
+  if (k <= zero) {
     throw std::invalid_argument("Rectangle: scale factor must be positive");
   }
   width_ *= k;

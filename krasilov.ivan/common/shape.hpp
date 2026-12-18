@@ -3,8 +3,7 @@
 
 #include "base-types.hpp"
 
-class Shape
-{
+class Shape {
 public:
   virtual ~Shape() = default;
 

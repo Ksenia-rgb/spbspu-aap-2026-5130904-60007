@@ -2,8 +2,7 @@
 
 #include <stdexcept>
 
-namespace
-{
+namespace {
   const double zero{0.0};
   const double half{0.5};
 }
@@ -12,8 +11,7 @@ Square::Square(double side, const point_t &center):
   side_{side},
   center_{center}
 {
-  if (side <= zero)
-  {
+  if (side <= zero) {
     throw std::invalid_argument("Square: side must be positive");
   }
 }
@@ -46,8 +44,7 @@ void Square::move(double dx, double dy)
 
 void Square::scale(double k)
 {
-  if (k <= zero)
-  {
+  if (k <= zero) {
     throw std::invalid_argument("Square: scale factor must be positive");
   }
   side_ *= k;
