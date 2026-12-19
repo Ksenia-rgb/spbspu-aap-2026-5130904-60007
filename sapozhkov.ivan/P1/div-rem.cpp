@@ -7,17 +7,17 @@ sapozhkov::DivRem::DivRem():
   result_(0)
 {}
 
-void sapozhkov::DivRem::next(int value)
+void sapozhkov::DivRem::operator()(int next)
 {
-  if (counter_() != 0 && (previous_ == -1 || value % previous_ == 0))
+  if (counter_() != 0 && (previous_ == -1 || next % previous_ == 0))
   {
     ++result_;
   }
-  previous_ = value;
-  counter_(value);
+  previous_ = next;
+  counter_(next);
 }
 
-size_t sapozhkov::DivRem::result() const
+size_t sapozhkov::DivRem::operator()() const
 {
   if (counter_() < 2)
   {
