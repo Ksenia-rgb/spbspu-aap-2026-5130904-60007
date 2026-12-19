@@ -10,19 +10,19 @@ namespace
   };
 
   constexpr Message messages[]{
-    {true, "Are you still at the station?\nI just got off the bus.\n"},
-    {true, "Which platform?"},
-    {false, "Platform four.\nTake the stairs by the clock."},
-    {false, "I saved you a seat.\n"},
-    {true, "Thanks!\nI can see the clock now."},
-    {false, "Wait!\nThey just changed the platform.\nWe need platform six.\n"},
-    {true, "Good thing I packed light."},
-    {true, "Do we have time for coffee?"},
-    {false, "We have ten minutes.\nThe cart is by the stairs."},
-    {true, "One tea for you?\n"},
-    {false, "Yes, please.\nNo sugar this time."},
-    {false, "I am by the first carriage.\nLook for the red scarf."},
-    {true, "Found you!\nHere comes the train.\n"}
+      {true, "Are you still at the station?\nI just got off the bus.\n"},
+      {true, "Which platform?"},
+      {false, "Platform four.\nTake the stairs by the clock."},
+      {false, "I saved you a seat.\n"},
+      {true, "Thanks!\nI can see the clock now."},
+      {false, "Wait!\nThey just changed the platform.\nWe need platform six.\n"},
+      {true, "Good thing I packed light."},
+      {true, "Do we have time for coffee?"},
+      {false, "We have ten minutes.\nThe cart is by the stairs."},
+      {true, "One tea for you?\n"},
+      {false, "Yes, please.\nNo sugar this time."},
+      {false, "I am by the first carriage.\nLook for the red scarf."},
+      {true, "Found you!\nHere comes the train.\n"},
   };
 
   constexpr std::size_t collectLines(krasilov::Line* const output, std::size_t capacity)
