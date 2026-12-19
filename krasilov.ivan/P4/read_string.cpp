@@ -7,7 +7,7 @@
 
 namespace krasilov {
   namespace {
-    bool readPart(std::istream& in, AsciiString& part, const Delimiter isDelimiter)
+    bool readPart(std::istream& in, AsciiString& part, const Delimiter is_delimiter)
     {
       part.clear();
       char ch{};
@@ -15,7 +15,7 @@ namespace krasilov {
         if (ch == '\n') {
           return false;
         }
-        if (isDelimiter && isDelimiter(ch)) {
+        if (is_delimiter && is_delimiter(ch)) {
           return true;
         }
         part.pushBack(ch);
@@ -46,16 +46,16 @@ namespace krasilov {
     return copy;
   }
 
-  WordArray readWords(std::istream& in, const Delimiter isDelimiter)
+  WordArray readWords(std::istream& in, const Delimiter is_delimiter)
   {
-    if (!isDelimiter) {
+    if (!is_delimiter) {
       throw std::invalid_argument("Missing word delimiter");
     }
     WordArray words;
     AsciiString word;
     bool more{true};
     while (more) {
-      more = readPart(in, word, isDelimiter);
+      more = readPart(in, word, is_delimiter);
       if (word.size() != 0) {
         words.append(std::move(word));
       }

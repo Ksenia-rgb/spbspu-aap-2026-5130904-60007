@@ -9,7 +9,7 @@ namespace krasilov {
 
   char* readString(std::istream& in);
   std::istream& readString(std::istream& in, AsciiString& line);
-  WordArray readWords(std::istream& in, Delimiter isDelimiter);
+  WordArray readWords(std::istream& in, Delimiter is_delimiter);
 }
 
 #endif
