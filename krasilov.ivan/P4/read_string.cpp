@@ -1,47 +1,68 @@
 #include "read_string.hpp"
-
-#include "char_buffer.hpp"
-
+#include <cstring>
 #include <istream>
-#include <limits>
+#include <new>
+#include <stdexcept>
+#include <utility>
 
 namespace krasilov {
-
-  char * readString(std::istream & in)
-  {
-    char * buffer = nullptr;
-    std::size_t capacity = 0;
-    std::size_t length = 0;
-
-    if (!reserveBuffer(buffer, capacity, length, 1)) {
-      return nullptr;
-    }
-
-    char current = '\0';
-    while (in.get(current) && current != '\n') {
-      const std::size_t max_length = std::numeric_limits< std::size_t >::max() - 2;
-      if (length > max_length) {
-        delete[] buffer;
-        return nullptr;
+  namespace {
+    bool readPart(std::istream& in, AsciiString& part, const Delimiter is_delimiter)
+    {
+      part.clear();
+      char ch{};
+      while (in.get(ch)) {
+        if (ch == '\n') {
+          return false;
+        }
+        if (is_delimiter && is_delimiter(ch)) {
+          return true;
+        }
+        part.pushBack(ch);
       }
-
-      const std::size_t required = length + 2;
-      if (!reserveBuffer(buffer, capacity, length, required)) {
-        delete[] buffer;
-        return nullptr;
+      if (in.eof() && part.size() != 0) {
+        in.clear(in.rdstate() & ~std::ios::failbit);
       }
-
-      buffer[length] = current;
-      ++length;
+      return false;
     }
-
-    if (in.bad() || (in.fail() && !in.eof())) {
-      delete[] buffer;
-      return nullptr;
-    }
-
-    buffer[length] = '\0';
-    return buffer;
   }
 
+  std::istream& readString(std::istream& in, AsciiString& line)
+  {
+    readPart(in, line, nullptr);
+    return in;
+  }
+
+  char* readString(std::istream& in)
+  {
+    AsciiString line;
+    if (!readString(in, line)) {
+      return nullptr;
+    }
+    char* const copy = new (std::nothrow) char[line.size() + 1];
+    if (copy) {
+      std::memcpy(copy, line.cStr(), line.size() + 1);
+    }
+    return copy;
+  }
+
+  WordArray readWords(std::istream& in, const Delimiter is_delimiter)
+  {
+    if (!is_delimiter) {
+      throw std::invalid_argument("Missing word delimiter");
+    }
+    WordArray words;
+    AsciiString word;
+    bool more{true};
+    while (more) {
+      more = readPart(in, word, is_delimiter);
+      if (word.size() != 0) {
+        words.append(std::move(word));
+      }
+    }
+    if (in.bad() || (in.fail() && !in.eof())) {
+      throw std::runtime_error("Input error");
+    }
+    return words;
+  }
 }
