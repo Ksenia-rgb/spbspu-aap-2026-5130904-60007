@@ -6,8 +6,7 @@
 
 namespace sapozhkov
 {
-  char* readLine(std::istream& in, size_t& size);
-  std::istream& readLine(std::istream& in, AsciiString& str);
+  AsciiString* readWords(std::istream& in, size_t& count, bool (*is_separator)(char));
 }
 
 #endif
