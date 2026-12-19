@@ -2,20 +2,19 @@
 #define DIV_REM_HPP
 #include <cstddef>
 #include "seq-counter.hpp"
-#include "seq-property.hpp"
 
 namespace sapozhkov
 {
-  class DivRem: public ISeqProperty
+  class DivRem
   {
   public:
     DivRem();
+    void operator()(int next);
+    size_t operator()() const;
   private:
     SeqCounter counter_;
     int previous_;
     size_t result_;
-    size_t result() const override;
-    void next(int value) override;
   };
 }
 

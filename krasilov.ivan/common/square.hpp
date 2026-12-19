@@ -3,7 +3,8 @@
 
 #include "shape.hpp"
 
-class Square: public Shape {
+class Square: public Shape
+{
 public:
   Square(double side, const point_t &center);
 

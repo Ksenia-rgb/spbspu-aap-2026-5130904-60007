@@ -1,5 +1,6 @@
 #include "ascii-string.hpp"
 #include <cstring>
+#include <functional>
 #include <stdexcept>
 #include <utility>
 #include "expand.hpp"
@@ -8,7 +9,8 @@ namespace sapozhkov
 {
   AsciiString::AsciiString() noexcept:
     data_(nullptr),
-    size_(0)
+    size_(0),
+    capacity_(0)
   {}
 
   AsciiString::AsciiString(const char* str):
@@ -25,10 +27,12 @@ namespace sapozhkov
 
   AsciiString::AsciiString(AsciiString&& other) noexcept:
     data_(other.data_),
-    size_(other.size_)
+    size_(other.size_),
+    capacity_(other.capacity_)
   {
     other.data_ = nullptr;
     other.size_ = 0;
+    other.capacity_ = 0;
   }
 
   AsciiString& AsciiString::operator=(const AsciiString& other)
@@ -53,6 +57,21 @@ namespace sapozhkov
   {
     std::swap(data_, other.data_);
     std::swap(size_, other.size_);
+    std::swap(capacity_, other.capacity_);
+  }
+
+  void AsciiString::grow(size_t required)
+  {
+    if (required <= capacity_)
+    {
+      return;
+    }
+    const size_t doubled = capacity_ * 2;
+    const size_t capacity = doubled > required ? doubled : required;
+    char* const result = expand(data_, size_, capacity);
+    delete[] data_;
+    data_ = result;
+    capacity_ = capacity;
   }
 
   void AsciiString::insert(size_t pos, const char* str)
@@ -61,20 +80,25 @@ namespace sapozhkov
     {
       throw std::out_of_range("position out of range");
     }
+    const std::less< const char* > less;
+    if (data_ != nullptr && !less(str, data_) && less(str, data_ + capacity_))
+    {
+      const AsciiString copy(str);
+      insert(pos, copy.cStr());
+      return;
+    }
     const size_t count = std::strlen(str);
-    char* const result = expand(data_, pos, size_ + count + 1);
+    grow(size_ + count + 1);
+    for (size_t i = size_; i > pos; --i)
+    {
+      data_[i - 1 + count] = data_[i - 1];
+    }
     for (size_t i = 0; i < count; ++i)
     {
-      result[pos + i] = str[i];
+      data_[pos + i] = str[i];
     }
-    for (size_t i = pos; i < size_; ++i)
-    {
-      result[i + count] = data_[i];
-    }
-    result[size_ + count] = '\0';
-    delete[] data_;
-    data_ = result;
     size_ += count;
+    data_[size_] = '\0';
   }
 
   void AsciiString::insert(size_t pos, char c)
@@ -108,9 +132,11 @@ namespace sapozhkov
 
   void AsciiString::clear() noexcept
   {
-    delete[] data_;
-    data_ = nullptr;
     size_ = 0;
+    if (data_ != nullptr)
+    {
+      data_[0] = '\0';
+    }
   }
 
   char& AsciiString::operator[](size_t index)
@@ -141,6 +167,11 @@ namespace sapozhkov
   size_t AsciiString::size() const noexcept
   {
     return size_;
+  }
+
+  size_t AsciiString::capacity() const noexcept
+  {
+    return capacity_;
   }
 
   bool AsciiString::empty() const noexcept

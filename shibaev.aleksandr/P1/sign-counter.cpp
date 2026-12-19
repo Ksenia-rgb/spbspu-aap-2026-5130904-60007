@@ -6,7 +6,7 @@ namespace shibaev {
     count_(0)
   {}
 
-  void SignCounter::operator()(int value)
+  void SignCounter::next(int value)
   {
     if (value == 0) {
       return;
@@ -18,7 +18,7 @@ namespace shibaev {
     last_sign_ = sign;
   }
 
-  std::size_t SignCounter::operator()() const
+  std::size_t SignCounter::result() const
   {
     return count_;
   }

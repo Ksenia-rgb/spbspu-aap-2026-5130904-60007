@@ -1,15 +1,15 @@
 #ifndef SIGN_COUNTER_HPP
 #define SIGN_COUNTER_HPP
 
-#include <cstddef>
+#include "seq-property.hpp"
 
 namespace shibaev {
-  class SignCounter {
+  class SignCounter: public ISeqProperty {
   public:
     SignCounter();
-    void operator()(int value);
-    std::size_t operator()() const;
   private:
+    void next(int value) override;
+    std::size_t result() const override;
     int last_sign_;
     std::size_t count_;
   };
