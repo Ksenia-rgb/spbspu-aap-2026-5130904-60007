@@ -1,50 +1,20 @@
-#include "rectangle.hpp"
-#include "ring.hpp"
-#include "square.hpp"
-#include <algorithm>
 #include <cstddef>
 #include <exception>
 #include <iostream>
 
+#include "../common/rectangle.hpp"
+#include "../common/ring.hpp"
+#include "../common/shape-utils.hpp"
+#include "../common/square.hpp"
+
 namespace {
-  const double half{0.5};
-
-  void isoScale(Shape &shape, const point_t &p, double k)
-  {
-    const point_t before{shape.getFrameRect().pos};
-    shape.move(p);
-    shape.scale(k);
-    shape.move((before.x - p.x) * k, (before.y - p.y) * k);
-  }
-
-  rectangle_t totalFrame(const Shape *const *const shapes, std::size_t n)
-  {
-    if (n == 0) {
-      return {0.0, 0.0, {0.0, 0.0}};
-    }
-    const rectangle_t first{shapes[0]->getFrameRect()};
-    double left{first.pos.x - first.width * half};
-    double right{first.pos.x + first.width * half};
-    double bottom{first.pos.y - first.height * half};
-    double top{first.pos.y + first.height * half};
-
-    for (std::size_t i{1}; i < n; ++i) {
-      const rectangle_t r{shapes[i]->getFrameRect()};
-      left = std::min(left, r.pos.x - r.width * half);
-      right = std::max(right, r.pos.x + r.width * half);
-      bottom = std::min(bottom, r.pos.y - r.height * half);
-      top = std::max(top, r.pos.y + r.height * half);
-    }
-    return {right - left, top - bottom, {(left + right) * half, (bottom + top) * half}};
-  }
-
-  void printFrame(const rectangle_t &r)
+  void printFrame(const rectangle_t& r)
   {
     std::cout << "width=" << r.width << " height=" << r.height;
     std::cout << " pos=(" << r.pos.x << ", " << r.pos.y << ")\n";
   }
 
-  void report(const Shape *const *const shapes, std::size_t n)
+  void report(Shape* const* const shapes, std::size_t n)
   {
     double sum{0.0};
     for (std::size_t i{0}; i < n; ++i) {
@@ -81,7 +51,7 @@ int main()
     Square sq2{Square::fromCorner(sq2_side, sq2_corner)};
     Ring ring1(ring1_outer, ring1_inner, ring1_center);
     Ring ring2(ring2_outer, ring2_inner, ring2_center);
-    Shape *const shapes[]{&rect, &sq1, &sq2, &ring1, &ring2};
+    Shape* const shapes[]{&rect, &sq1, &sq2, &ring1, &ring2};
     const std::size_t shapes_count{sizeof(shapes) / sizeof(shapes[0])};
 
     std::cout << "Before scaling:\n";
@@ -98,12 +68,12 @@ int main()
       return 1;
     }
 
-    for (Shape *const shape : shapes) {
-      isoScale(*shape, p, k);
+    for (Shape* const shape : shapes) {
+      isoScale(shape, p, k);
     }
     std::cout << "After scaling:\n";
     report(shapes, shapes_count);
-  } catch (const std::exception &e) {
+  } catch (const std::exception& e) {
     std::cerr << e.what() << "\n";
     return 1;
   }

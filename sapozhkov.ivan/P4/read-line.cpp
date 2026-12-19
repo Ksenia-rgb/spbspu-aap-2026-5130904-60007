@@ -1,45 +1,37 @@
 #include "read-line.hpp"
+#include <utility>
 #include "expand.hpp"
 
-char* sapozhkov::readLine(std::istream& in, size_t& size)
+sapozhkov::AsciiString* sapozhkov::readWords(std::istream& in, size_t& count, bool (*is_separator)(char))
 {
-  size_t cap = 10;
-  char* str = new char[cap];
+  AsciiString* words = nullptr;
+  AsciiString word;
   char c = 0;
   in >> std::noskipws;
-  while (in >> c && c != '\n')
+  try
   {
-    if (size + 1 == cap)
+    while (in >> c && c != '\n')
     {
-      char* bigger = nullptr;
-      try
+      if (!is_separator(c))
       {
-        bigger = expand(str, size, cap * 2);
+        word.pushBack(c);
       }
-      catch (...)
+      else if (!word.empty())
       {
-        delete[] str;
-        throw;
+        words = expand(words, count, std::move(word));
+        ++count;
       }
-      delete[] str;
-      str = bigger;
-      cap *= 2;
     }
-    str[size] = c;
-    ++size;
+    if (!word.empty())
+    {
+      words = expand(words, count, std::move(word));
+      ++count;
+    }
   }
-  str[size] = '\0';
-  return str;
-}
-
-std::istream& sapozhkov::readLine(std::istream& in, AsciiString& str)
-{
-  str.clear();
-  char c = 0;
-  in >> std::noskipws;
-  while (in >> c && c != '\n')
+  catch (...)
   {
-    str.pushBack(c);
+    delete[] words;
+    throw;
   }
-  return in;
+  return words;
 }

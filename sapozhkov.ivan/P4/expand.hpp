@@ -4,7 +4,9 @@
 
 namespace sapozhkov
 {
+  class AsciiString;
   char* expand(const char* str, size_t size, size_t capacity);
+  AsciiString* expand(AsciiString* words, size_t size, AsciiString&& last);
 }
 
 #endif

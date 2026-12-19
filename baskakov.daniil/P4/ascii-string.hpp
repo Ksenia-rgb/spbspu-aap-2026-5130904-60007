@@ -4,8 +4,10 @@
 #include <cstddef>
 #include <istream>
 
-namespace baskakov {
-  class AsciiString {
+namespace baskakov
+{
+  class AsciiString
+  {
   public:
     AsciiString();
     AsciiString(const char* str);
@@ -44,9 +46,14 @@ namespace baskakov {
     std::size_t capacity_;
   };
 
+  bool isWhitespace(char ch) noexcept;
+
   std::istream& readLine(std::istream& in, AsciiString& str, char delim);
   std::istream& readLine(std::istream& in, AsciiString& str);
+  std::istream& readLine(std::istream& in, AsciiString& str, bool (*is_delimiter)(char));
   char* readLine(std::istream& in);
+
+  AsciiString* readWords(std::istream& in, std::size_t& count, bool (*is_delimiter)(char));
 }
 
 #endif
