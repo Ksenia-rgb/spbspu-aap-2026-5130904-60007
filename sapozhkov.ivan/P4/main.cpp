@@ -1,42 +1,28 @@
-#include <cctype>
-#include <cstddef>
-#include <iostream>
-#include <new>
-#include "ascii-string.hpp"
 #include "has-same.hpp"
 #include "read-line.hpp"
-
-namespace
-{
-  bool isSpace(char c)
-  {
-    return std::isspace(static_cast< unsigned char >(c)) != 0;
-  }
-}
+#include <iostream>
+#include <new>
 
 int main()
 {
   const char* const second = "abs";
-  size_t count = 0;
-  sapozhkov::AsciiString* words = nullptr;
+  size_t size = 0;
+  char* str = nullptr;
   try
   {
-    words = sapozhkov::readWords(std::cin, count, isSpace);
+    str = sapozhkov::readLine(std::cin, size);
   }
   catch (const std::bad_alloc&)
   {
     std::cerr << "Not enough memory" << '\n';
     return 1;
   }
-  if (count == 0 && std::cin.eof())
+  if (size == 0 && std::cin.eof())
   {
-    delete[] words;
+    delete[] str;
     std::cerr << "No input\n";
     return 1;
   }
-  for (size_t i = 0; i < count; ++i)
-  {
-    std::cout << sapozhkov::hasSame(words[i].cStr(), second) << '\n';
-  }
-  delete[] words;
+  std::cout << sapozhkov::hasSame(str, second) << '\n';
+  delete[] str;
 }
