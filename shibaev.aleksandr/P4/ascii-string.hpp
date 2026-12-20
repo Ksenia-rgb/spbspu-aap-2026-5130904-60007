@@ -22,8 +22,10 @@ namespace shibaev {
     std::size_t size() const noexcept;
 
   private:
+    void grow();
     char *data_;
     std::size_t size_;
+    std::size_t capacity_;
   };
 
   std::istream &getline(std::istream &input, AsciiString &line);
