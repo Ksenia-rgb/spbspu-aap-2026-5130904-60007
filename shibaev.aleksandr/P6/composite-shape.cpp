@@ -118,7 +118,6 @@ namespace shibaev {
       return insertBlock(&existing, 1, index, unique);
     }
 
-    // Leave ownership with the caller until the insertion succeeds.
     const auto owner = std::make_shared< std::unique_ptr< Shape > >();
     const ShapePtr entry(owner, shape);
     const std::size_t skipped = insertBlock(&entry, 1, index, unique);

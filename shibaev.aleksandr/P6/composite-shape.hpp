@@ -18,8 +18,6 @@ namespace shibaev {
     CompositeShape(CompositeShape&& other) noexcept;
     CompositeShape& operator=(CompositeShape&& other) noexcept;
 
-    // A raw pointer transfers ownership on success. Use a composite overload
-    // to share an already-owned shape between independent composites.
     void add(Shape* shape, std::size_t index);
     void add(const CompositeShape& other, std::size_t index);
     void add(CompositeShape&& other, std::size_t index);
@@ -41,8 +39,6 @@ namespace shibaev {
     CompositeShape preappend(const CompositeShape& other) const;
     CompositeShape preappend(CompositeShape&& other) const;
 
-    // Const operations return a separate array sharing the original shapes.
-    // The pair contains the resulting composite and the number of skipped entries.
     std::size_t mergeAt(Shape* shape, std::size_t index);
     std::size_t mergeAt(const CompositeShape& other, std::size_t index);
     std::size_t mergeAt(CompositeShape&& other, std::size_t index);

@@ -65,7 +65,6 @@ namespace shibaev {
       throw std::invalid_argument("Scale factor must be positive");
     }
 
-    // A leaf shared by several groups is transformed only once.
     transformShapes(shapes,
         [center, factor](Shape& shape)
         {
