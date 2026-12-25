@@ -1,16 +1,30 @@
+#include <cstddef>
 #include <iostream>
+#include <stdexcept>
 
 namespace chinikov
 {
-  struct SequenceCounter
+  struct ISeqProperty
   {
-    SequenceCounter();
-    void operator()(int next);
-    size_t operator()() const;
+    std::size_t operator()() const;
+    void operator()(int i);
+    virtual ~ISeqProperty() = default;
 
   private:
-    size_t count_;
+    virtual std::size_t result() const = 0;
+    virtual void next(int i) = 0;
+  };
+
+  struct SequenceCounter: ISeqProperty
+  {
+    SequenceCounter();
+
+  private:
+    std::size_t count_;
     int max_;
+
+    std::size_t result() const override;
+    void next(int i) override;
   };
 
   void findCntMax(int& exit_code);
@@ -36,12 +50,22 @@ int main()
   }
 }
 
+std::size_t chinikov::ISeqProperty::operator()() const
+{
+  return result();
+}
+
+void chinikov::ISeqProperty::operator()(int i)
+{
+  next(i);
+}
+
 chinikov::SequenceCounter::SequenceCounter():
   count_{0},
   max_{0}
 {}
 
-void chinikov::SequenceCounter::operator()(int next)
+void chinikov::SequenceCounter::next(int next)
 {
   if (count_ == 0 || next > max_)
   {
@@ -54,29 +78,39 @@ void chinikov::SequenceCounter::operator()(int next)
   }
 }
 
-size_t chinikov::SequenceCounter::operator()() const
+std::size_t chinikov::SequenceCounter::result() const
 {
+  if (count_ == 0)
+  {
+    throw std::logic_error("Not enough numbers");
+  }
   return count_;
 }
 
 void chinikov::findCntMax(int& exit_code)
 {
-  SequenceCounter counter;
+  ISeqProperty* const prop = new SequenceCounter();
   int i = 0;
 
   while ((std::cin >> i) && (i != 0))
   {
-    counter(i);
+    (*prop)(i);
   }
 
   if (std::cin.fail() && !std::cin.eof())
   {
+    delete prop;
     exit_code = 1;
     return;
   }
 
-  if (counter() == 0)
+  try
   {
+    std::cout << (*prop)() << "\n";
+  }
+  catch (const std::logic_error&)
+  {
+    delete prop;
     if (std::cin.eof())
     {
       exit_code = 1;
@@ -86,5 +120,11 @@ void chinikov::findCntMax(int& exit_code)
     exit_code = 2;
     return;
   }
-  std::cout << counter() << "\n";
+  catch (...)
+  {
+    delete prop;
+    throw;
+  }
+
+  delete prop;
 }
