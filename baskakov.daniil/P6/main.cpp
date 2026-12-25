@@ -5,6 +5,7 @@
 #include "../common/diamond.hpp"
 #include "../common/rectangle.hpp"
 #include "composite-shape.hpp"
+#include "poly-composite-shape.hpp"
 
 namespace {
   void printCompositeInfo(std::ostream& out, const baskakov::CompositeShape& composite)
@@ -45,22 +46,47 @@ int main()
   constexpr double rect2_h = 2.0;
   constexpr double rect2_x = 0.0;
   constexpr double rect2_y = 3.0;
+  constexpr double inner_rect_w = 2.0;
+  constexpr double inner_rect_h = 4.0;
+  constexpr double inner_rect_x = 3.0;
+  constexpr double inner_rect_y = 2.0;
+  constexpr double outer_diam_dx = 4.0;
+  constexpr double outer_diam_dy = 2.0;
+  constexpr double outer_diam_x = -1.0;
+  constexpr double outer_diam_y = -2.0;
 
   try {
+    baskakov::PolyCompositeShape inner_poly;
+    inner_poly.append(new baskakov::Rectangle(inner_rect_w, inner_rect_h, {inner_rect_x, inner_rect_y}));
+    inner_poly.preappend(baskakov::Diamond(outer_diam_dx, outer_diam_dy, {outer_diam_x, outer_diam_y}));
+
+    baskakov::PolyCompositeShape outer_poly;
+    outer_poly.append(new baskakov::Rectangle(rect2_w, rect2_h, {rect2_x, rect2_y}));
+    outer_poly.append(inner_poly);
+
+    baskakov::CompositeShape extra_part;
+    extra_part.append(new baskakov::Diamond(diam_dx, diam_dy, {diam_x, diam_y}));
+
     baskakov::CompositeShape composite;
     composite.reserve(init_cap);
     composite.append(new baskakov::Rectangle(rect1_w, rect1_h, {rect1_x, rect1_y}));
-    composite.preappend(new baskakov::Diamond(diam_dx, diam_dy, {diam_x, diam_y}));
-    composite.add(1, baskakov::Rectangle(rect2_w, rect2_h, {rect2_x, rect2_y}));
+    composite.preappend(std::move(extra_part));
+    composite.add(1, outer_poly);
     composite.shrink();
 
-    baskakov::CompositeShape copy(composite);
-    copy.dropFirst();
-    copy.dropLast();
-    copy.remove(0);
+    baskakov::CompositeShape dedup_demo;
+    baskakov::Shape* const shared = new baskakov::Rectangle(rect2_w, rect2_h, {rect2_x, rect2_y});
+    dedup_demo.append(shared);
+    dedup_demo.append(shared);
+    const std::size_t removed_dups = dedup_demo.merge();
 
-    baskakov::CompositeShape moved(std::move(composite));
-    printCompositeInfo(std::cout, moved);
+    const baskakov::CompositeShape const_composite = composite;
+    const baskakov::CompositeShape extended = const_composite.append(baskakov::Rectangle(rect2_w, rect2_h, {0.0, 0.0}));
+    const std::pair< baskakov::CompositeShape, std::size_t > merged = const_composite.merge(const_composite);
+
+    std::cout << "Merged duplicates: " << removed_dups << "\n";
+    std::cout << "Extended size: " << extended.size() << ", self-merge duplicates: " << merged.second << "\n";
+    printCompositeInfo(std::cout, composite);
 
     double x = 0.0;
     double y = 0.0;
@@ -70,8 +96,8 @@ int main()
       return 1;
     }
 
-    scaleAroundPoint(moved, {x, y}, k);
-    printCompositeInfo(std::cout, moved);
+    scaleAroundPoint(composite, {x, y}, k);
+    printCompositeInfo(std::cout, composite);
   } catch (const std::exception&) {
     std::cerr << "Invalid scale factor\n";
     return 1;
