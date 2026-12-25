@@ -237,7 +237,7 @@ char* kugushev::readline(std::size_t& length)
   if (readline(std::cin, line)) {
     return nullptr;
   }
-  char* buf = new (std::nothrow) char[line.size() + 1];
+  char* const buf = new (std::nothrow) char[line.size() + 1];
   if (buf) {
     std::memcpy(buf, line.c_str(), line.size() + 1);
     length = line.size();
