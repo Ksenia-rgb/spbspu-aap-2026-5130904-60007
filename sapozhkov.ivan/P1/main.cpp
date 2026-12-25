@@ -1,29 +1,22 @@
-#include <iostream>
-#include <stdexcept>
 #include "div-rem.hpp"
+#include <iostream>
+#include <cstddef>
 
 int main()
 {
-  const int not_enough_code = 2;
-  sapozhkov::DivRem div_rem;
-  int value = 0;
-  while ((std::cin >> value) && (value != 0))
-  {
-    div_rem(value);
-  }
-  if (!std::cin)
+  const int notEnoughCode = 2;
+  size_t count = 0;
+  size_t total = 0;
+  if (!sapozhkov::countDivisible(std::cin, count, total))
   {
     std::cerr << "Incorrect input" << '\n';
     return 1;
   }
-  try
+  if (total <= 1)
   {
-    std::cout << div_rem() << '\n';
+    std::cerr << "Not enough data" << '\n';
+    return notEnoughCode;
   }
-  catch (const std::logic_error& e)
-  {
-    std::cerr << e.what() << '\n';
-    return not_enough_code;
-  }
+  std::cout << count << '\n';
   return 0;
 }
