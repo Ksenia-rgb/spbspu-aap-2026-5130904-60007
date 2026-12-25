@@ -9,7 +9,7 @@ namespace himich
   struct Line
   {
     std::string text;
-    bool isMine;
+    bool is_mine;
   };
 
   class Database

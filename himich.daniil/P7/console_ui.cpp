@@ -10,7 +10,6 @@ himich::ConsoleUI::ConsoleUI(const Database& database):
   database_(database),
   top_(0)
 {
-  // Как в мессенджере: сначала показываем самые новые строки
   const std::size_t count = database_.getLineCount();
   if (count > WINDOW_SIZE)
   {
@@ -52,7 +51,7 @@ void himich::ConsoleUI::show(std::ostream& out) const
   for (std::size_t i = top_; i < count && i < top_ + WINDOW_SIZE; ++i)
   {
     const Line line = database_.getLine(i);
-    out << (line.isMine ? "<<< " : ">>> ") << line.text << '\n';
+    out << (line.is_mine ? "<<< " : ">>> ") << line.text << '\n';
   }
   out << "----------------------------------------\n";
 }
