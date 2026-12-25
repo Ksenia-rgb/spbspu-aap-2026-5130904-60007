@@ -1,50 +1,62 @@
+#include <cstddef>
 #include <iostream>
 #include <limits>
 #include <stdexcept>
 
 namespace pingol
 {
-  size_t countGrtLss(std::istream & in)
+  struct GrtLssCounter
   {
-    int prev = 0;
-    int curr = 0;
-    int next = 0;
+    GrtLssCounter():
+      count_(0),
+      seen_(0),
+      prev_prev_(0),
+      prev_(0)
+    {}
 
-    if (!(in >> prev) || prev == 0)
+    void operator()(int next)
     {
-      return 0;
-    }
-
-    if (!(in >> curr) || curr == 0)
-    {
-      return 0;
-    }
-
-    size_t count = 0;
-    while ((in >> next) && (next != 0))
-    {
-      if (curr < prev && curr > next)
+      if (seen_ >= 2 && prev_ < prev_prev_ && prev_ > next)
       {
-        if (count == std::numeric_limits< size_t >::max())
+        if (count_ == std::numeric_limits< std::size_t >::max())
         {
           throw std::overflow_error("Sequence counter overflow");
         }
-        ++count;
+        ++count_;
       }
-      prev = curr;
-      curr = next;
+
+      prev_prev_ = prev_;
+      prev_ = next;
+      if (seen_ < 2)
+      {
+        ++seen_;
+      }
     }
 
-    return count;
-  }
+    std::size_t operator()() const noexcept
+    {
+      return count_;
+    }
+
+  private:
+    std::size_t count_;
+    std::size_t seen_;
+    int prev_prev_;
+    int prev_;
+  };
 }
 
 int main()
 {
-  size_t result = 0;
+  pingol::GrtLssCounter counter;
+  int value = 0;
+
   try
   {
-    result = pingol::countGrtLss(std::cin);
+    while ((std::cin >> value) && (value != 0))
+    {
+      counter(value);
+    }
   }
   catch (const std::overflow_error & e)
   {
@@ -58,6 +70,6 @@ int main()
     return 1;
   }
 
-  std::cout << result << "\n";
+  std::cout << counter() << "\n";
   return 0;
 }
