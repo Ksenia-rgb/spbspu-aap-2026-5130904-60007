@@ -21,7 +21,7 @@ namespace kugushev {
     const char& operator[](std::size_t index) const noexcept;
     char* data() noexcept;
     const char* data() const noexcept;
-    const char* c_str() const noexcept;
+    const char* cStr() const noexcept;
     std::size_t size() const noexcept;
 
   private:
@@ -40,26 +40,24 @@ namespace kugushev {
   constexpr int memerr = 1;
   constexpr int inputerr = 2;
 
-  bool printResult(const AString& input)
-  {
+  bool printResult(const AString& input) {
     const char* const second = "def ";
     const std::size_t extra = std::strlen(second) + 1;
     if (input.size() > std::numeric_limits< std::size_t >::max() - extra) {
       return false;
     }
-    char* result = new (std::nothrow) char[input.size() + extra];
+    char* const result = new (std::nothrow) char[input.size() + extra];
     if (!result) {
       return false;
     }
-    uniteTwo(input.c_str(), second, result);
+    uniteTwo(input.cStr(), second, result);
     std::cout << result << "\n";
     delete[] result;
     return true;
   }
 }
 
-int main()
-{
+int main() {
   kugushev::AString input;
   int error = kugushev::readline(std::cin, input);
   if (!error && !kugushev::printResult(input)) {
@@ -77,21 +75,19 @@ namespace kugushev {
   constexpr std::size_t capacity = 16;
   constexpr std::size_t coef = 2;
 
-  std::size_t nextCapacity(std::size_t cap)
-  {
+  std::size_t nextCapacity(std::size_t cap) {
     if (cap > std::numeric_limits< std::size_t >::max() / coef) {
       return 0;
     }
     return cap == 0 ? capacity : cap * coef;
   }
 
-  bool growCharacters(char*& buf, std::size_t size, std::size_t& cap)
-  {
+  bool growCharacters(char*& buf, std::size_t size, std::size_t& cap) {
     const std::size_t next = nextCapacity(cap);
     if (next == 0) {
       return false;
     }
-    char* bigger = new (std::nothrow) char[next];
+    char* const bigger = new (std::nothrow) char[next];
     if (!bigger) {
       return false;
     }
@@ -104,28 +100,24 @@ namespace kugushev {
     return true;
   }
 
-  AString::AString(const AString& other)
-  {
+  AString::AString(const AString& other) {
     if (other.size_ != 0) {
       size_ = other.size_;
       cap_ = size_ + 1;
       buf_ = new char[cap_];
-      std::memcpy(buf_, other.c_str(), cap_);
+      std::memcpy(buf_, other.cStr(), cap_);
     }
   }
 
-  AString::AString(AString&& other) noexcept
-  {
+  AString::AString(AString&& other) noexcept {
     swap(other);
   }
 
-  AString::~AString()
-  {
+  AString::~AString() {
     delete[] buf_;
   }
 
-  AString& AString::operator=(const AString& other)
-  {
+  AString& AString::operator=(const AString& other) {
     if (this != &other) {
       AString copy(other);
       swap(copy);
@@ -133,8 +125,7 @@ namespace kugushev {
     return *this;
   }
 
-  AString& AString::operator=(AString&& other) noexcept
-  {
+  AString& AString::operator=(AString&& other) noexcept {
     if (this != &other) {
       AString moved(std::move(other));
       swap(moved);
@@ -142,19 +133,18 @@ namespace kugushev {
     return *this;
   }
 
-  void AString::swap(AString& other) noexcept
-  {
+  void AString::swap(AString& other) noexcept {
     std::swap(buf_, other.buf_);
     std::swap(size_, other.size_);
     std::swap(cap_, other.cap_);
   }
 
-  int AString::insert(std::size_t index, char c)
-  {
+  int AString::insert(std::size_t index, char c) {
     if (index > size_) {
       return inputerr;
     }
-    if (c == '\0' || static_cast< unsigned char >(c) > 127) {
+    constexpr unsigned char max_ascii = 127;
+    if (c == '\0' || static_cast< unsigned char >(c) > max_ascii) {
       return inputerr;
     }
     if (size_ + 1 >= cap_ && !growCharacters(buf_, size_, cap_)) {
@@ -169,8 +159,7 @@ namespace kugushev {
     return 0;
   }
 
-  void AString::erase(std::size_t index)
-  {
+  void AString::erase(std::size_t index) {
     if (index >= size_) {
       return;
     }
@@ -180,39 +169,32 @@ namespace kugushev {
     size_ = size_ - 1;
   }
 
-  char& AString::operator[](std::size_t index) noexcept
-  {
+  char& AString::operator[](std::size_t index) noexcept {
     return data()[index];
   }
 
-  const char& AString::operator[](std::size_t index) const noexcept
-  {
+  const char& AString::operator[](std::size_t index) const noexcept {
     return data()[index];
   }
 
-  char* AString::data() noexcept
-  {
+  char* AString::data() noexcept {
     return buf_ ? buf_ : empty_;
   }
 
-  const char* AString::data() const noexcept
-  {
+  const char* AString::data() const noexcept {
     return buf_ ? buf_ : empty_;
   }
 
-  const char* AString::c_str() const noexcept
-  {
+  const char* AString::cStr() const noexcept {
     return data();
   }
 
-  std::size_t AString::size() const noexcept
-  {
+  std::size_t AString::size() const noexcept {
     return size_;
   }
 }
 
-int kugushev::readline(std::istream& input, AString& line)
-{
+int kugushev::readline(std::istream& input, AString& line) {
   line = AString();
   char c = 0;
   while (input.get(c) && c != '\n') {
@@ -230,8 +212,7 @@ int kugushev::readline(std::istream& input, AString& line)
   return 0;
 }
 
-char* kugushev::readline(std::size_t& length)
-{
+char* kugushev::readline(std::size_t& length) {
   AString line;
   length = 0;
   if (readline(std::cin, line)) {
@@ -239,14 +220,13 @@ char* kugushev::readline(std::size_t& length)
   }
   char* const buf = new (std::nothrow) char[line.size() + 1];
   if (buf) {
-    std::memcpy(buf, line.c_str(), line.size() + 1);
+    std::memcpy(buf, line.cStr(), line.size() + 1);
     length = line.size();
   }
   return buf;
 }
 
-char* kugushev::uniteTwo(const char* a, const char* b, char* res) noexcept
-{
+char* kugushev::uniteTwo(const char* a, const char* b, char* res) noexcept {
   if (a == nullptr || b == nullptr || res == nullptr) {
     return nullptr;
   }
