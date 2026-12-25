@@ -17,7 +17,7 @@ namespace baskakov {
     void run(std::istream& in, std::ostream& out);
 
   private:
-    static constexpr std::size_t window_height_ = 6;
+    static constexpr std::size_t window_height = 6;
 
     const MessageDb& db_;
     std::size_t top_line_;

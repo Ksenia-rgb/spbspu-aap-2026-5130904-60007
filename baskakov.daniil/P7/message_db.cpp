@@ -1,7 +1,7 @@
 #include "message_db.hpp"
 #include <stdexcept>
 
-const baskakov::Message baskakov::MessageDb::messages_[message_count_] = {
+const baskakov::Message baskakov::MessageDb::messages[message_count] = {
     {true, "Hey, are you ready for the golf round today?\nThe course looks dry and fast.\nWant to tee off at eight?\n"},
     {false,
         "Morning! Yes, I packed my bag last night.\nI spent an hour putting on the mat.\nEight works great for me.\n"},
@@ -20,8 +20,8 @@ baskakov::MessageDb::MessageDb() noexcept:
   lines_{},
   line_count_(0)
 {
-  for (std::size_t i = 0; i < message_count_; ++i) {
-    appendMessage(messages_[i]);
+  for (std::size_t i = 0; i < message_count; ++i) {
+    appendMessage(messages[i]);
   }
 }
 
@@ -50,7 +50,7 @@ void baskakov::MessageDb::appendMessage(const Message& message) noexcept
 
   while (text[i] != '\0') {
     if (text[i] == '\n') {
-      if (line_count_ < max_lines_) {
+      if (line_count_ < max_lines) {
         lines_[line_count_] = {message.is_mine, &text[start], i - start};
         ++line_count_;
       }
@@ -59,7 +59,7 @@ void baskakov::MessageDb::appendMessage(const Message& message) noexcept
     ++i;
   }
 
-  if ((i > start) && (line_count_ < max_lines_)) {
+  if ((i > start) && (line_count_ < max_lines)) {
     lines_[line_count_] = {message.is_mine, &text[start], i - start};
     ++line_count_;
   }

@@ -57,7 +57,7 @@ void baskakov::MessengerUi::scrollDown() noexcept
 void baskakov::MessengerUi::render(std::ostream& out) const
 {
   const std::size_t total = db_.lineCount();
-  const std::size_t end_line = (top_line_ + window_height_ < total) ? (top_line_ + window_height_) : total;
+  const std::size_t end_line = (top_line_ + window_height < total) ? (top_line_ + window_height) : total;
 
   out << "--------------------\n";
   for (std::size_t i = top_line_; i < end_line; ++i) {
@@ -101,8 +101,8 @@ void baskakov::MessengerUi::run(std::istream& in, std::ostream& out)
 std::size_t baskakov::MessengerUi::maxTopLine() const noexcept
 {
   const std::size_t total = db_.lineCount();
-  if (total <= window_height_) {
+  if (total <= window_height) {
     return 0;
   }
-  return total - window_height_;
+  return total - window_height;
 }

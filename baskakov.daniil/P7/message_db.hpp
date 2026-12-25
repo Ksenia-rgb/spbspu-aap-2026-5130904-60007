@@ -23,11 +23,11 @@ namespace baskakov {
     const MessageLine& getLine(std::size_t index) const;
 
   private:
-    static constexpr std::size_t message_count_ = 10;
-    static constexpr std::size_t max_lines_ = 64;
-    static const Message messages_[message_count_];
+    static constexpr std::size_t message_count = 10;
+    static constexpr std::size_t max_lines = 64;
+    static const Message messages[message_count];
 
-    MessageLine lines_[max_lines_];
+    MessageLine lines_[max_lines];
     std::size_t line_count_;
 
     void appendMessage(const Message& message) noexcept;
