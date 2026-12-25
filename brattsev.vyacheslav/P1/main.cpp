@@ -1,44 +1,25 @@
+#include <cstddef>
 #include <iostream>
+
+#include "sgn_chg_counter.hpp"
 
 int main()
 {
-  long long prev = 0;
-  long long current = 0;
-  long long changes = 0;
-  bool is_first = true;
-
-  while (std::cin >> current)
+  brattsev::SgnChgCounter counter;
+  int value = 0;
+  while (std::cin >> value)
   {
-    if (current == 0)
+    if (value == 0)
     {
       break;
     }
-
-    if (is_first)
-    {
-      prev = current;
-      is_first = false;
-    }
-    else
-    {
-      if (prev > 0 && current < 0)
-      {
-        changes++;
-      }
-      else if (prev < 0 && current > 0)
-      {
-        changes++;
-      }
-      prev = current;
-    }
+    counter(value);
   }
-
-  if (std::cin.fail() && !std::cin.eof())
+  if (!std::cin.eof() && std::cin.fail())
   {
-    std::cerr << "ошибка\n";
+    std::cerr << "Error: invalid input\n";
     return 1;
   }
-
-  std::cout << changes << "\n";
+  std::cout << counter() << "\n";
   return 0;
 }
