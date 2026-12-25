@@ -32,6 +32,11 @@ int main()
     cstring.pushBack(c);
   }
 
+  if (cstring.size() == 0) {
+    fprintf(stderr, "cstring_: empty input\n");
+    return 1;
+  }
+
   cstring.removeLatin().writeStdout();
   return 0;
 }
