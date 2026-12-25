@@ -1,44 +1,37 @@
+#include <exception>
 #include <iostream>
+
+#include "sgn_chg_property.hpp"
+#include "seq_property.hpp"
 
 int main()
 {
-  long long prev = 0;
-  long long current = 0;
-  long long changes = 0;
-  bool is_first = true;
-
-  while (std::cin >> current)
+  brattsev::ISeqProperty* const prop = new brattsev::SgnChgProperty();
+  try
   {
-    if (current == 0)
+    int value = 0;
+    while (std::cin >> value)
     {
-      break;
-    }
-
-    if (is_first)
-    {
-      prev = current;
-      is_first = false;
-    }
-    else
-    {
-      if (prev > 0 && current < 0)
+      if (value == 0)
       {
-        changes++;
+        break;
       }
-      else if (prev < 0 && current > 0)
-      {
-        changes++;
-      }
-      prev = current;
+      (*prop)(value);
     }
+    if (!std::cin.eof() && std::cin.fail())
+    {
+      std::cerr << "Error: invalid input\n";
+      delete prop;
+      return 1;
+    }
+    std::cout << (*prop)() << "\n";
   }
-
-  if (std::cin.fail() && !std::cin.eof())
+  catch (const std::exception& e)
   {
-    std::cerr << "ошибка\n";
-    return 1;
+    std::cerr << "Error: " << e.what() << "\n";
+    delete prop;
+    return 2;
   }
-
-  std::cout << changes << "\n";
+  delete prop;
   return 0;
 }
