@@ -1,12 +1,13 @@
-#ifndef SQUARE_HPP
-#define SQUARE_HPP
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 #include "base-types.hpp"
 #include "shape.hpp"
 
 namespace yilman {
-  class Square final: public Shape {
+  class Rectangle final: public Shape {
   public:
-    Square(const point_t &pos, double side);
+    Rectangle(const point_t &pos, double width, double height);
+    Shape *clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t &pos) override;
@@ -15,7 +16,8 @@ namespace yilman {
 
   private:
     point_t pos_;
-    double side_;
+    double width_;
+    double height_;
   };
 }
 
