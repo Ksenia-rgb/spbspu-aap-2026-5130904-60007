@@ -1,65 +1,25 @@
 #include <iostream>
 
-int max(int a, int b)
+namespace chinikov
 {
-  if (a >= b)
+  struct SequenceCounter
   {
-    return a;
-  }
-  else
-  {
-    return b;
-  }
-}
+    SequenceCounter();
+    void operator()(int next);
+    size_t operator()() const;
 
-void findCntMax(int& exit_code)
-{
-  int i = 0;
-  if (!(std::cin >> i))
-  {
-    exit_code = 1;
-    return;
-  }
+  private:
+    size_t count_;
+    int max_;
+  };
 
-  int cnt = 0;
-
-  if (i != 0)
-  {
-    cnt = 1;
-  }
-  else
-  {
-    std::cerr << "Error: not enough numbers" << "\n";
-    exit_code = 2;
-    return;
-  }
-
-  int i_past = i;
-  while ((std::cin >> i) && (i != 0))
-  {
-    if (i == max(i, i_past))
-    {
-      cnt++;
-    }
-
-    if (max(i, i_past) > i_past)
-    {
-      i_past = max(i, i_past);
-      cnt = 1;
-    }
-  }
-  if (std::cin.fail() && !std::cin.eof())
-  {
-    exit_code = 1;
-    return;
-  }
-  std::cout << cnt << "\n";
+  void findCntMax(int& exit_code);
 }
 
 int main()
 {
   int exit_code = 0;
-  findCntMax(exit_code);
+  chinikov::findCntMax(exit_code);
 
   if (exit_code == 1)
   {
@@ -74,4 +34,57 @@ int main()
   {
     return 0;
   }
+}
+
+chinikov::SequenceCounter::SequenceCounter():
+  count_{0},
+  max_{0}
+{}
+
+void chinikov::SequenceCounter::operator()(int next)
+{
+  if (count_ == 0 || next > max_)
+  {
+    max_ = next;
+    count_ = 1;
+  }
+  else if (next == max_)
+  {
+    count_++;
+  }
+}
+
+size_t chinikov::SequenceCounter::operator()() const
+{
+  return count_;
+}
+
+void chinikov::findCntMax(int& exit_code)
+{
+  SequenceCounter counter;
+  int i = 0;
+
+  while ((std::cin >> i) && (i != 0))
+  {
+    counter(i);
+  }
+
+  if (std::cin.fail() && !std::cin.eof())
+  {
+    exit_code = 1;
+    return;
+  }
+
+  if (counter() == 0)
+  {
+    if (std::cin.eof())
+    {
+      exit_code = 1;
+      return;
+    }
+    std::cerr << "Error: not enough numbers" << "\n";
+    exit_code = 2;
+    return;
+  }
+  std::cout << counter() << "\n";
 }
