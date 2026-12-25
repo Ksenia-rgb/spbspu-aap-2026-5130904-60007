@@ -22,7 +22,7 @@ namespace volkova
     char& operator[](size_t index);
     const char& operator[](size_t index) const;
 
-    const char* c_str() const noexcept;
+    const char* cStr() const noexcept;
     const char* data() const noexcept;
     size_t size() const noexcept;
     bool empty() const noexcept;
@@ -41,14 +41,13 @@ namespace volkova
 
 namespace volkova
 {
-  String::String() :
+  String::String():
     data_(new char[1]{'\0'}),
     size_(0),
     capacity_(1)
-  {
-  }
+  {}
 
-  String::String(const char* str) :
+  String::String(const char* str):
     data_(nullptr),
     size_(0),
     capacity_(0)
@@ -77,7 +76,7 @@ namespace volkova
     capacity_ = len + 1;
   }
 
-  String::String(const String& other) :
+  String::String(const String& other):
     data_(new char[other.capacity_]),
     size_(other.size_),
     capacity_(other.capacity_)
@@ -88,7 +87,7 @@ namespace volkova
     }
   }
 
-  String::String(String&& other) noexcept :
+  String::String(String&& other) noexcept:
     data_(other.data_),
     size_(other.size_),
     capacity_(other.capacity_)
@@ -170,7 +169,7 @@ namespace volkova
     return data_[index];
   }
 
-  const char* String::c_str() const noexcept
+  const char* String::cStr() const noexcept
   {
     return data_;
   }
@@ -193,7 +192,7 @@ namespace volkova
   void String::expand()
   {
     const size_t new_capacity = capacity_ * 2;
-    char* new_data = new char[new_capacity];
+    char* const new_data = new char[new_capacity];
     for (size_t i = 0; i <= size_; ++i)
     {
       new_data[i] = data_[i];
@@ -250,7 +249,7 @@ int main()
       }
     }
 
-    std::cout << result.c_str() << '\n';
+    std::cout << result.cStr() << '\n';
     return 0;
   }
   catch (const std::bad_alloc&)
