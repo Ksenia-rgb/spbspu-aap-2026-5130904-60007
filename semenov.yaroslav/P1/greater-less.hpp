@@ -12,7 +12,7 @@ namespace semenov
     std::size_t result() const override;
 
     int previous_ = 0;
-    int beforePrevious_ = 0;
+    int older_ = 0;
     unsigned seen_ = 0;
     std::size_t count_ = 0;
   };
