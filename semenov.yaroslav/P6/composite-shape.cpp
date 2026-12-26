@@ -10,19 +10,18 @@ namespace semenov
   {
     if (!other.empty())
     {
-      figures_ = new Shape*[other.size_];
+      figures_ = std::make_unique< std::unique_ptr< Shape >[] >(other.size_);
       for (; size_ < other.size_; ++size_)
       {
-        figures_[size_] = other.get(size_).clone();
+        figures_[size_].reset(other.get(size_).clone());
       }
     }
   }
 
   CompositeShape::CompositeShape(CompositeShape&& other) noexcept:
-    figures_(other.figures_),
+    figures_(std::move(other.figures_)),
     size_(other.size_)
   {
-    other.figures_ = nullptr;
     other.size_ = 0;
   }
 
@@ -41,18 +40,11 @@ namespace semenov
   {
     if (this != &other)
     {
-      clear();
-      figures_ = other.figures_;
+      figures_ = std::move(other.figures_);
       size_ = other.size_;
-      other.figures_ = nullptr;
       other.size_ = 0;
     }
     return *this;
-  }
-
-  CompositeShape::~CompositeShape()
-  {
-    clear();
   }
 
   void CompositeShape::preappend(const Shape& figure)
@@ -72,27 +64,18 @@ namespace semenov
       throw std::out_of_range("Invalid insertion index");
     }
 
-    Shape** const next = new Shape*[size_ + 1];
-    try
-    {
-      next[index] = figure.clone();
-    }
-    catch (...)
-    {
-      delete[] next;
-      throw;
-    }
+    auto next = std::make_unique< std::unique_ptr< Shape >[] >(size_ + 1);
+    next[index].reset(figure.clone());
     for (std::size_t i = 0; i < index; ++i)
     {
-      next[i] = figures_[i];
+      next[i] = std::move(figures_[i]);
     }
     for (std::size_t i = index; i < size_; ++i)
     {
-      next[i + 1] = figures_[i];
+      next[i + 1] = std::move(figures_[i]);
     }
 
-    delete[] figures_;
-    figures_ = next;
+    figures_ = std::move(next);
     ++size_;
   }
 
@@ -141,12 +124,11 @@ namespace semenov
   void CompositeShape::remove(std::size_t index)
   {
     checkIndex(index);
-    delete figures_[index];
     for (std::size_t i = index + 1; i < size_; ++i)
     {
-      figures_[i - 1] = figures_[i];
+      figures_[i - 1] = std::move(figures_[i]);
     }
-    figures_[--size_] = nullptr;
+    figures_[--size_].reset();
   }
 
   void CompositeShape::dropFirst()
@@ -161,12 +143,7 @@ namespace semenov
 
   void CompositeShape::clear() noexcept
   {
-    for (std::size_t i = 0; i < size_; ++i)
-    {
-      delete figures_[i];
-    }
-    delete[] figures_;
-    figures_ = nullptr;
+    figures_.reset();
     size_ = 0;
   }
 

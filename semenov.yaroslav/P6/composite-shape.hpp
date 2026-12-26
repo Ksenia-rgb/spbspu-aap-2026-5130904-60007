@@ -2,6 +2,7 @@
 #define COMPOSITE_SHAPE_HPP
 
 #include <cstddef>
+#include <memory>
 #include "../common/shape.hpp"
 
 namespace semenov
@@ -14,7 +15,7 @@ namespace semenov
     CompositeShape(CompositeShape&& other) noexcept;
     CompositeShape& operator=(const CompositeShape& other);
     CompositeShape& operator=(CompositeShape&& other) noexcept;
-    ~CompositeShape();
+    ~CompositeShape() = default;
 
     void preappend(const Shape& figure);
     void append(const Shape& figure);
@@ -37,7 +38,7 @@ namespace semenov
     bool empty() const noexcept;
 
   private:
-    Shape** figures_ = nullptr;
+    std::unique_ptr< std::unique_ptr< Shape >[] > figures_;
     std::size_t size_ = 0;
     void checkIndex(std::size_t index) const;
   };
