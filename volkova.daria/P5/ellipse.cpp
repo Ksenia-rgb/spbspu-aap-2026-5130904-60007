@@ -1,8 +1,12 @@
 #include "ellipse.hpp"
 #include <stdexcept>
+#include <cmath>
 
 namespace volkova
 {
+  const double pi = 3.14159265358979323846;
+  const double diameter_factor = 2.0;
+
   Ellipse::Ellipse(const point_t& center, double radius_x, double radius_y):
     center_(center),
     radius_x_(radius_x),
@@ -16,14 +20,12 @@ namespace volkova
 
   double Ellipse::getArea() const
   {
-    const double pi = 3.14159265358979323846;
     return pi * radius_x_ * radius_y_;
   }
 
   rectangle_t Ellipse::getFrameRect() const
   {
-    const double diameter_factor = 2.0;
-    return {radius_x_ * diameter_factor, radius_y_ * diameter_factor, center_};
+    return {diameter_factor * radius_x_, diameter_factor * radius_y_, center_};
   }
 
   void Ellipse::move(const point_t& point)
@@ -45,5 +47,10 @@ namespace volkova
     }
     radius_x_ *= coefficient;
     radius_y_ *= coefficient;
+  }
+
+  Shape* Ellipse::clone() const
+  {
+    return new Ellipse(*this);
   }
 }
