@@ -12,9 +12,9 @@ int main()
   {
     std::cin >> str;
   }
-  catch (const std::bad_alloc&)
+  catch (const std::bad_alloc& error)
   {
-    std::cerr << "Error: memory allocation failed\n";
+    std::cerr << "Error: memory allocation failed: " << error.what() << "\n";
     return 1;
   }
   if (!std::cin || str.empty())

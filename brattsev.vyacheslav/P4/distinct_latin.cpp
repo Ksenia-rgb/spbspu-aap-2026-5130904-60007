@@ -8,6 +8,7 @@ namespace
   constexpr char LOWER_A = 'a';
   constexpr char LOWER_Z = 'z';
   constexpr char NULL_CHAR = '\0';
+  constexpr int BYTE_MASK = 0xFF;
 }
 
 int brattsev::countDistinctLatin(const char* str) noexcept
@@ -20,7 +21,7 @@ int brattsev::countDistinctLatin(const char* str) noexcept
   int result = 0;
   for (int i = 0; str[i] != NULL_CHAR; ++i)
   {
-    const unsigned char ch = static_cast<unsigned char>(str[i]);
+    const int ch = str[i] & BYTE_MASK;
     if (std::isalpha(ch) != 0)
     {
       const int lower = std::tolower(ch);
