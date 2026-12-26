@@ -232,7 +232,7 @@ namespace volkova
         break;
       }
 
-      if (isDelim(ch))
+      if (is_delim(ch))
       {
         if (in_word)
         {
