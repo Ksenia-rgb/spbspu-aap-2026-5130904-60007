@@ -67,7 +67,7 @@ namespace volkova
 
 int main()
 {
-  volkova::ISeqProperty* prop = new volkova::DivRemCounter();
+  volkova::ISeqProperty* const prop = new volkova::DivRemCounter();
   int value = 0;
 
   try
