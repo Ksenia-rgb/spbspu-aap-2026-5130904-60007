@@ -38,7 +38,7 @@ namespace volkova
   };
 
   bool isSpace(char ch);
-  std::istream& readWords(std::istream& in, String*& words, size_t& count, bool (*isDelim)(char));
+  std::istream& readWords(std::istream& in, String*& words, size_t& count, bool (*is_delim)(char));
 }
 
 namespace volkova
@@ -215,7 +215,7 @@ namespace volkova
     return std::isspace(static_cast< unsigned char >(ch)) != 0;
   }
 
-  std::istream& readWords(std::istream& in, String*& words, size_t& count, bool (*isDelim)(char))
+  std::istream& readWords(std::istream& in, String*& words, size_t& count, bool (*is_delim)(char))
   {
     count = 0;
     size_t capacity = 4;
