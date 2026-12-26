@@ -26,6 +26,7 @@ namespace semenov
   {
     words.reset();
     count = 0;
+    std::size_t capacity = 0;
     AsciiString word;
     char value = '\0';
     bool read = false;
@@ -38,12 +39,12 @@ namespace semenov
       }
       else if (word.size() != 0)
       {
-        appendWord(words, count, std::move(word));
+        appendWord(words, count, capacity, std::move(word));
       }
     }
     if (word.size() != 0)
     {
-      appendWord(words, count, std::move(word));
+      appendWord(words, count, capacity, std::move(word));
     }
     if (input.eof() && !input.bad() && read)
     {

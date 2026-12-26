@@ -5,7 +5,8 @@
 
 namespace semenov
 {
-  void appendWord(std::unique_ptr< AsciiString[] >& words, std::size_t& count, AsciiString&& word);
+  void appendWord(
+      std::unique_ptr< AsciiString[] >& words, std::size_t& count, std::size_t& capacity, AsciiString&& word);
 }
 
 #endif
