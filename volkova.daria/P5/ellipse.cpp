@@ -5,6 +5,7 @@
 namespace volkova
 {
   const double pi = 3.14159265358979323846;
+  const double diameter_factor = 2.0;
 
   Ellipse::Ellipse(const point_t& center, double radius_x, double radius_y):
     center_(center),
@@ -24,7 +25,7 @@ namespace volkova
 
   rectangle_t Ellipse::getFrameRect() const
   {
-    return {2.0 * radius_x_, 2.0 * radius_y_, center_};
+    return {diameter_factor * radius_x_, diameter_factor * radius_y_, center_};
   }
 
   void Ellipse::move(const point_t& point)
