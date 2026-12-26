@@ -17,7 +17,12 @@ int main()
     std::cerr << "Error: memory allocation failed\n";
     return 1;
   }
-  const int result = brattsev::countDistinctLatin(str.c_str());
+  if (!std::cin || str.empty())
+  {
+    std::cerr << "Error: empty input\n";
+    return 1;
+  }
+  const int result = brattsev::countDistinctLatin(str.cStr());
   std::cout << result << "\n";
   return 0;
 }

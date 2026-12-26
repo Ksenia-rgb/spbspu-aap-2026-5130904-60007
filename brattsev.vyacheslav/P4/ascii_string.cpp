@@ -177,7 +177,7 @@ const char& brattsev::AsciiString::operator[](std::size_t index) const noexcept
   return data_[index];
 }
 
-const char* brattsev::AsciiString::c_str() const noexcept
+const char* brattsev::AsciiString::cStr() const noexcept
 {
   return (data_ != nullptr) ? data_ : "";
 }
@@ -209,7 +209,7 @@ void brattsev::AsciiString::ensureCapacity(std::size_t needed)
   {
     new_capacity *= CAPACITY_MULTIPLIER;
   }
-  char* new_data = new char[new_capacity];
+  char* const new_data = new char[new_capacity];
   for (std::size_t i = 0; i < size_; ++i)
   {
     new_data[i] = data_[i];
@@ -222,13 +222,13 @@ void brattsev::AsciiString::ensureCapacity(std::size_t needed)
 
 void brattsev::AsciiString::swap(AsciiString& other) noexcept
 {
-  char* tmp_data = data_;
+  char* const tmp_data = data_;
   data_ = other.data_;
   other.data_ = tmp_data;
-  std::size_t tmp_size = size_;
+  const std::size_t tmp_size = size_;
   size_ = other.size_;
   other.size_ = tmp_size;
-  std::size_t tmp_capacity = capacity_;
+  const std::size_t tmp_capacity = capacity_;
   capacity_ = other.capacity_;
   other.capacity_ = tmp_capacity;
 }

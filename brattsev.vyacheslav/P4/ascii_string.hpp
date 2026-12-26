@@ -22,7 +22,7 @@ namespace brattsev
     void erase(std::size_t pos, std::size_t count);
     char& operator[](std::size_t index) noexcept;
     const char& operator[](std::size_t index) const noexcept;
-    const char* c_str() const noexcept;
+    const char* cStr() const noexcept;
     const char* data() const noexcept;
     std::size_t size() const noexcept;
     bool empty() const noexcept;
