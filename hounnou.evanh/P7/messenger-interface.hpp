@@ -11,10 +11,10 @@ namespace messenger {
     void run();
 
   private:
-    static const int visibleLines = 7;
+    static const int visible_lines = 7;
 
     const MessageDatabase& database_;
-    int firstVisibleLine_;
+    int first_visible_line_;
 
     void display() const;
     void scrollUp();

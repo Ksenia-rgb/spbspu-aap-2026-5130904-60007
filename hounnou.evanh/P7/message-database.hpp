@@ -6,22 +6,22 @@
 namespace messenger {
   struct Message {
     std::string text;
-    bool isMine;
+    bool is_mine;
   };
 
   class MessageDatabase {
   public:
     MessageDatabase();
 
-    bool addMessage(const std::string& text, bool isMine);
+    bool addMessage(const std::string& text, bool is_mine);
     int getLineCount() const;
-    bool getLineAt(int lineIndex, std::string& line, bool& isMine) const;
+    bool getLineAt(int line_index, std::string& line, bool& is_mine) const;
 
   private:
-    static const int maxMessages = 10;
+    static const int max_messages = 10;
 
-    Message messages_[maxMessages];
-    int messageCount_;
+    Message messages_[max_messages];
+    int message_count_;
   };
 }
 

@@ -2,61 +2,61 @@
 
 namespace messenger {
   MessageDatabase::MessageDatabase():
-    messageCount_(0)
+    message_count_(0)
   {}
 
-  bool MessageDatabase::addMessage(const std::string& text, bool isMine)
+  bool MessageDatabase::addMessage(const std::string& text, bool is_mine)
   {
-    if (messageCount_ >= maxMessages) {
+    if (message_count_ >= max_messages) {
       return false;
     }
 
-    messages_[messageCount_].text = text;
-    messages_[messageCount_].isMine = isMine;
-    ++messageCount_;
+    messages_[message_count_].text = text;
+    messages_[message_count_].is_mine = is_mine;
+    ++message_count_;
 
     return true;
   }
 
   int MessageDatabase::getLineCount() const
   {
-    int totalLines = 0;
+    int total_lines = 0;
 
-    for (int i = 0; i < messageCount_; ++i) {
-      totalLines += 1;
+    for (int i = 0; i < message_count_; ++i) {
+      ++total_lines;
 
       for (const char character : messages_[i].text) {
         if (character == '\n') {
-          ++totalLines;
+          ++total_lines;
         }
       }
     }
 
-    return totalLines;
+    return total_lines;
   }
 
-  bool MessageDatabase::getLineAt(int lineIndex, std::string& line, bool& isMine) const
+  bool MessageDatabase::getLineAt(int line_index, std::string& line, bool& is_mine) const
   {
-    if (lineIndex < 0) {
+    if (line_index < 0) {
       return false;
     }
 
-    int currentLine = 0;
+    int current_line = 0;
 
-    for (int i = 0; i < messageCount_; ++i) {
+    for (int i = 0; i < message_count_; ++i) {
       const std::string& message = messages_[i].text;
       std::size_t start = 0;
 
       while (true) {
-        std::size_t end = message.find('\n', start);
+        const std::size_t end = message.find('\n', start);
 
-        if (currentLine == lineIndex) {
+        if (current_line == line_index) {
           line = message.substr(start, end == std::string::npos ? end : end - start);
-          isMine = messages_[i].isMine;
+          is_mine = messages_[i].is_mine;
           return true;
         }
 
-        ++currentLine;
+        ++current_line;
 
         if (end == std::string::npos) {
           break;

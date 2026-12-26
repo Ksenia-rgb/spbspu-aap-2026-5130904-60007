@@ -6,12 +6,12 @@
 namespace messenger {
   MessengerInterface::MessengerInterface(const MessageDatabase& database):
     database_(database),
-    firstVisibleLine_(0)
+    first_visible_line_(0)
   {
-    const int totalLines = database_.getLineCount();
+    const int total_lines = database_.getLineCount();
 
-    if (totalLines > visibleLines) {
-      firstVisibleLine_ = totalLines - visibleLines;
+    if (total_lines > visible_lines) {
+      first_visible_line_ = total_lines - visible_lines;
     }
   }
 
@@ -19,19 +19,19 @@ namespace messenger {
   {
     std::cout << "\n========== MESSENGER ==========\n";
 
-    const int totalLines = database_.getLineCount();
-    int endLine = firstVisibleLine_ + visibleLines;
+    const int total_lines = database_.getLineCount();
+    int end_line = first_visible_line_ + visible_lines;
 
-    if (endLine > totalLines) {
-      endLine = totalLines;
+    if (end_line > total_lines) {
+      end_line = total_lines;
     }
 
-    for (int i = firstVisibleLine_; i < endLine; ++i) {
+    for (int i = first_visible_line_; i < end_line; ++i) {
       std::string line;
-      bool isMine = false;
+      bool is_mine = false;
 
-      if (database_.getLineAt(i, line, isMine)) {
-        std::cout << (isMine ? "<<< " : ">>> ") << line << '\n';
+      if (database_.getLineAt(i, line, is_mine)) {
+        std::cout << (is_mine ? "<<< " : ">>> ") << line << '\n';
       }
     }
 
@@ -41,17 +41,17 @@ namespace messenger {
 
   void MessengerInterface::scrollUp()
   {
-    if (firstVisibleLine_ > 0) {
-      --firstVisibleLine_;
+    if (first_visible_line_ > 0) {
+      --first_visible_line_;
     }
   }
 
   void MessengerInterface::scrollDown()
   {
-    const int totalLines = database_.getLineCount();
+    const int total_lines = database_.getLineCount();
 
-    if (firstVisibleLine_ + visibleLines < totalLines) {
-      ++firstVisibleLine_;
+    if (first_visible_line_ + visible_lines < total_lines) {
+      ++first_visible_line_;
     }
   }
 
