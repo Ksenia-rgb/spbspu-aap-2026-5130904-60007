@@ -1,18 +1,19 @@
-#include <algorithm>
-#include <cstddef>
-#include <iostream>
-#include <stdexcept>
+#include "../common/base-types.hpp"
 #include "../common/ellipse.hpp"
 #include "../common/rectangle.hpp"
 #include "../common/triangle.hpp"
 #include "composite-shape.hpp"
+#include "poly-composite-shape.hpp"
+#include <algorithm>
+#include <cstddef>
+#include <exception>
+#include <iostream>
+#include <stdexcept>
 
-namespace chinikov
-{
-  rectangle_t getTotalFrameRect(const CompositeShape& shapes)
+namespace chinikov {
+  rectangle_t getTotalFrameRect(const CompositeShape &shapes)
   {
-    if (shapes.empty())
-    {
+    if (shapes.empty()) {
       return {0.0, 0.0, {0.0, 0.0}};
     }
     constexpr double half_divisor = 2.0;
@@ -22,8 +23,7 @@ namespace chinikov
     double min_y = first.pos.y - first.height / half_divisor;
     double max_y = first.pos.y + first.height / half_divisor;
 
-    for (std::size_t i = 1; i < shapes.size(); ++i)
-    {
+    for (std::size_t i = 1; i < shapes.size(); ++i) {
       const rectangle_t rect = shapes.get(i).getFrameRect();
       min_x = std::min(min_x, rect.pos.x - rect.width / half_divisor);
       max_x = std::max(max_x, rect.pos.x + rect.width / half_divisor);
@@ -35,11 +35,10 @@ namespace chinikov
     return {max_x - min_x, max_y - min_y, center};
   }
 
-  void printShapes(std::ostream& out, const CompositeShape& shapes)
+  void printShapes(std::ostream &out, const CompositeShape &shapes)
   {
     double total_area = 0.0;
-    for (std::size_t i = 0; i < shapes.size(); ++i)
-    {
+    for (std::size_t i = 0; i < shapes.size(); ++i) {
       const double area = shapes.get(i).getArea();
       total_area += area;
       const rectangle_t frame = shapes.get(i).getFrameRect();
@@ -53,14 +52,12 @@ namespace chinikov
     out << ", {" << total_frame.pos.x << ", " << total_frame.pos.y << "})\n";
   }
 
-  void scaleShapes(CompositeShape& shapes, const point_t& center, double factor)
+  void scaleShapes(CompositeShape &shapes, const point_t &center, double factor)
   {
-    if (factor <= 0.0)
-    {
+    if (factor <= 0.0) {
       throw std::invalid_argument("Invalid scale factor");
     }
-    for (std::size_t i = 0; i < shapes.size(); ++i)
-    {
+    for (std::size_t i = 0; i < shapes.size(); ++i) {
       const point_t old_frame_pos = shapes.get(i).getFrameRect().pos;
       shapes.get(i).move(center);
       const point_t new_frame_pos = shapes.get(i).getFrameRect().pos;
@@ -76,8 +73,7 @@ namespace chinikov
 
 int main()
 {
-  try
-  {
+  try {
     constexpr double rect_width = 5.0;
     constexpr double rect_height = 6.0;
     const chinikov::Rectangle rect({0.0, 0.0}, rect_width, rect_height);
@@ -91,10 +87,22 @@ int main()
     constexpr double ell_ry = 5.0;
     const chinikov::Ellipse ell(ell_rx, ell_ry, {0.0, 0.0});
 
+    chinikov::PolyCompositeShape inner_poly;
+    inner_poly.append(&rect);
+    inner_poly.append(&triang);
+
+    chinikov::PolyCompositeShape outer_poly;
+    outer_poly.append(&ell);
+    outer_poly.append(&inner_poly);
+
     chinikov::CompositeShape shapes;
     shapes.append(&rect);
     shapes.preappend(&triang);
     shapes.add(1, &ell);
+    shapes.append(&outer_poly);
+
+    const std::size_t duplicates = shapes.merge(&shapes.get(0));
+    std::cout << "Duplicates avoided: " << duplicates << "\n";
 
     std::cout << "Before scaling:\n";
     chinikov::printShapes(std::cout, shapes);
@@ -102,8 +110,7 @@ int main()
     double x = 0.0;
     double y = 0.0;
     double factor = 0.0;
-    if (!(std::cin >> x >> y >> factor))
-    {
+    if (!(std::cin >> x >> y >> factor)) {
       std::cerr << "Invalid input\n";
       return 1;
     }
@@ -112,9 +119,7 @@ int main()
 
     std::cout << "After scaling:\n";
     chinikov::printShapes(std::cout, shapes);
-  }
-  catch (const std::exception& e)
-  {
+  } catch (const std::exception &e) {
     std::cerr << e.what() << '\n';
     return 1;
   }
