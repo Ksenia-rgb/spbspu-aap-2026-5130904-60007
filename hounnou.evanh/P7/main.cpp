@@ -17,7 +17,6 @@ int main()
   database.addMessage("Thanks, of course!\nBye!", true);
 
   messenger::MessengerInterface interface(database);
-  interface.run();
+  return interface.run();
 
-  return 0;
 }

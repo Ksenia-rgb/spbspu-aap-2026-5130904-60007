@@ -55,7 +55,7 @@ namespace messenger {
     }
   }
 
-  void MessengerInterface::run()
+  int MessengerInterface::run()
   {
     char command = '\0';
 
@@ -63,7 +63,7 @@ namespace messenger {
 
     while (std::cin >> command) {
       if (command == 'q') {
-        break;
+        return 0;
       }
 
       if (command == 'u') {
@@ -71,10 +71,14 @@ namespace messenger {
       } else if (command == 'd') {
         scrollDown();
       } else {
-        std::cout << "Unknown command.\n";
+        std::cerr << "Unknown command.\n";
+        return 1;
       }
 
       display();
     }
+
+    std::cerr << "Input error: end of input before quit command.\n";
+    return 1;
   }
 }

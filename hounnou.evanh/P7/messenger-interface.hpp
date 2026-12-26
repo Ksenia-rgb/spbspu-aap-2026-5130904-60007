@@ -8,7 +8,7 @@ namespace messenger {
   public:
     explicit MessengerInterface(const MessageDatabase& database);
 
-    void run();
+    int run();
 
   private:
     static const int visible_lines = 7;
