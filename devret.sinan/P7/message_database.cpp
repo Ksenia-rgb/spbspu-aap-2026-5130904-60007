@@ -5,18 +5,18 @@ namespace devret
   namespace
   {
     const Message stored_messages[] = {
-      {"hi, see the snowfall\nhow do you do?\nwhat plans for today?\n", true},
-      {"good morning!\nI am fine\nI plan skiing, shopping\nand then cleaning my room", false},
-      {"Great! Wish you every success!\n", true},
-      {"I will drive to the forest\nto make some photos\nthen go to rehearsal of my band\n", true},
-      {"Have a nice trip\nbe careful on the roads\n", false},
-      {"BTW, did you find a drummer for your band?", false},
-      {"Not yet\nwe will use records synthesized in FL Studio\n", true},
-      {"Sounds good!", false},
-      {"Good luck!\nBe in touch\n", false},
-      {"Thanks, of course\nBye\nI will write in the evening\n", true},
-      {"Ok, see you\nhave a good day\n", false},
-      {"You too!\n", true}
+        {"hi, see the snowfall\nhow do you do?\nwhat plans for today?\n", true},
+        {"good morning!\nI am fine\nI plan skiing, shopping\nand then cleaning my room", false},
+        {"Great! Wish you every success!\n", true},
+        {"I will drive to the forest\nto make some photos\nthen go to rehearsal of my band\n", true},
+        {"Have a nice trip\nbe careful on the roads\n", false},
+        {"BTW, did you find a drummer for your band?", false},
+        {"Not yet\nwe will use records synthesized in FL Studio\n", true},
+        {"Sounds good!", false},
+        {"Good luck!\nBe in touch\n", false},
+        {"Thanks, of course\nBye\nI will write in the evening\n", true},
+        {"Ok, see you\nhave a good day\n", false},
+        {"You too!\n", true}
     };
 
     const size_t stored_count = sizeof(stored_messages) / sizeof(stored_messages[0]);
