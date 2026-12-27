@@ -16,7 +16,7 @@ namespace devret
         {"Good luck!\nBe in touch\n", false},
         {"Thanks, of course\nBye\nI will write in the evening\n", true},
         {"Ok, see you\nhave a good day\n", false},
-        {"You too!\n", true}
+        {"You too!\n", true},
     };
 
     const size_t stored_count = sizeof(stored_messages) / sizeof(stored_messages[0]);
