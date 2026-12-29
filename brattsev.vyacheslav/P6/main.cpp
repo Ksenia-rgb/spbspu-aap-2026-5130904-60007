@@ -66,10 +66,13 @@ int main()
     const std::size_t moved_removed = root.merge(std::move(movable));
     std::cout << "Merged from rvalue composite, duplicates: " << moved_removed << "\n";
 
-    geom::CompositeShape* const extra_new = root.append(new geom::Rectangle(TWO, TWO, {0.0, 0.0}));
+    const geom::CompositeShape& const_root = root;
+    geom::Shape* const extra_shape = new geom::Rectangle(TWO, TWO, {0.0, 0.0});
+    geom::CompositeShape* const extra_new = const_root.append(extra_shape);
+    delete extra_shape;
     delete extra_new;
 
-    std::pair<geom::CompositeShape*, std::size_t> deduped = root.merge();
+    const std::pair<geom::CompositeShape*, std::size_t> deduped = const_root.merge();
     std::cout << "Total duplicates in root: " << deduped.second << "\n";
     delete deduped.first;
 
