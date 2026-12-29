@@ -59,7 +59,7 @@ int main()
 {
   try {
     const auto source = mukhametdinov::readLine(std::cin);
-    if (std::cin.bad()) {
+    if (std::cin.bad() || (std::cin.eof() && source[0] == '\0')) {
       std::cerr << "Input error\n";
       return 1;
     }
