@@ -1,7 +1,9 @@
 #include "composite-shape.hpp"
 
 #include <algorithm>
+#include <cstddef>
 #include <stdexcept>
+#include <utility>
 
 namespace
 {
@@ -158,9 +160,59 @@ void geom::CompositeShape::prepend(Shape* shape)
   add(shape, 0);
 }
 
+void geom::CompositeShape::prepend(const CompositeShape& other)
+{
+  add(other, 0);
+}
+
+void geom::CompositeShape::prepend(CompositeShape&& other)
+{
+  add(std::move(other), 0);
+}
+
+geom::CompositeShape* geom::CompositeShape::prepend(Shape* shape) const
+{
+  return add(shape, 0);
+}
+
+geom::CompositeShape* geom::CompositeShape::prepend(const CompositeShape& other) const
+{
+  return add(other, 0);
+}
+
+geom::CompositeShape* geom::CompositeShape::prepend(CompositeShape&& other) const
+{
+  return add(std::move(other), 0);
+}
+
 void geom::CompositeShape::append(Shape* shape)
 {
   add(shape, size_);
+}
+
+void geom::CompositeShape::append(const CompositeShape& other)
+{
+  add(other, size_);
+}
+
+void geom::CompositeShape::append(CompositeShape&& other)
+{
+  add(std::move(other), size_);
+}
+
+geom::CompositeShape* geom::CompositeShape::append(Shape* shape) const
+{
+  return add(shape, size_);
+}
+
+geom::CompositeShape* geom::CompositeShape::append(const CompositeShape& other) const
+{
+  return add(other, size_);
+}
+
+geom::CompositeShape* geom::CompositeShape::append(CompositeShape&& other) const
+{
+  return add(std::move(other), size_);
 }
 
 void geom::CompositeShape::add(Shape* shape, std::size_t index)
@@ -180,6 +232,630 @@ void geom::CompositeShape::add(Shape* shape, std::size_t index)
   }
   shapes_[index] = shape;
   ++size_;
+}
+
+void geom::CompositeShape::add(const CompositeShape& other, std::size_t index)
+{
+  if (index > size_)
+  {
+    throw std::out_of_range("Index out of range");
+  }
+  if (&other == this)
+  {
+    const std::size_t other_size = other.size_;
+    ensureCapacity(size_ + other_size);
+    for (std::size_t i = 0; i < other_size; ++i)
+    {
+      const Shape* const src = other.shapes_[i];
+      Shape* const copy = src->clone();
+      for (std::size_t j = size_; j > index + i; --j)
+      {
+        shapes_[j] = shapes_[j - 1];
+      }
+      shapes_[index + i] = copy;
+      ++size_;
+    }
+    return;
+  }
+  const std::size_t other_size = other.size_;
+  if (other_size == 0)
+  {
+    return;
+  }
+  ensureCapacity(size_ + other_size);
+  for (std::size_t i = size_; i > index; --i)
+  {
+    shapes_[i + other_size - 1] = shapes_[i - 1];
+  }
+  for (std::size_t i = 0; i < other_size; ++i)
+  {
+    shapes_[index + i] = other.shapes_[i]->clone();
+  }
+  size_ += other_size;
+}
+
+void geom::CompositeShape::add(CompositeShape&& other, std::size_t index)
+{
+  if (index > size_)
+  {
+    throw std::out_of_range("Index out of range");
+  }
+  if (&other == this)
+  {
+    add(static_cast<const CompositeShape&>(other), index);
+    return;
+  }
+  const std::size_t other_size = other.size_;
+  if (other_size == 0)
+  {
+    return;
+  }
+  ensureCapacity(size_ + other_size);
+  for (std::size_t i = size_; i > index; --i)
+  {
+    shapes_[i + other_size - 1] = shapes_[i - 1];
+  }
+  for (std::size_t i = 0; i < other_size; ++i)
+  {
+    shapes_[index + i] = other.shapes_[i];
+  }
+  size_ += other_size;
+  other.size_ = 0;
+}
+
+geom::CompositeShape* geom::CompositeShape::add(Shape* shape, std::size_t index) const
+{
+  if (shape == nullptr)
+  {
+    throw std::invalid_argument("Shape pointer is null");
+  }
+  if (index > size_)
+  {
+    throw std::out_of_range("Index out of range");
+  }
+  CompositeShape* const result = new CompositeShape(*this);
+  try
+  {
+    result->add(shape->clone(), index);
+  }
+  catch (...)
+  {
+    delete result;
+    throw;
+  }
+  return result;
+}
+
+geom::CompositeShape* geom::CompositeShape::add(const CompositeShape& other, std::size_t index) const
+{
+  if (index > size_)
+  {
+    throw std::out_of_range("Index out of range");
+  }
+  CompositeShape* const result = new CompositeShape(*this);
+  try
+  {
+    result->add(other, index);
+  }
+  catch (...)
+  {
+    delete result;
+    throw;
+  }
+  return result;
+}
+
+geom::CompositeShape* geom::CompositeShape::add(CompositeShape&& other, std::size_t index) const
+{
+  if (index > size_)
+  {
+    throw std::out_of_range("Index out of range");
+  }
+  CompositeShape* const result = new CompositeShape(*this);
+  try
+  {
+    result->add(std::move(other), index);
+  }
+  catch (...)
+  {
+    delete result;
+    throw;
+  }
+  return result;
+}
+
+std::size_t geom::CompositeShape::merge()
+{
+  std::size_t removed = 0;
+  std::size_t write_index = 0;
+  for (std::size_t i = 0; i < size_; ++i)
+  {
+    bool duplicate = false;
+    for (std::size_t j = 0; j < write_index; ++j)
+    {
+      if (shapes_[j] == shapes_[i])
+      {
+        duplicate = true;
+        break;
+      }
+    }
+    if (duplicate)
+    {
+      ++removed;
+    }
+    else
+    {
+      shapes_[write_index++] = shapes_[i];
+    }
+  }
+  size_ = write_index;
+  return removed;
+}
+
+std::pair<geom::CompositeShape*, std::size_t> geom::CompositeShape::merge() const
+{
+  std::size_t removed = 0;
+  CompositeShape* const result = new CompositeShape();
+  try
+  {
+    for (std::size_t i = 0; i < size_; ++i)
+    {
+      if (containsBefore(*this, i))
+      {
+        ++removed;
+      }
+      else
+      {
+        result->append(shapes_[i]->clone());
+      }
+    }
+  }
+  catch (...)
+  {
+    delete result;
+    throw;
+  }
+  return {result, removed};
+}
+
+std::size_t geom::CompositeShape::merge(Shape* shape)
+{
+  if (shape == nullptr)
+  {
+    throw std::invalid_argument("Shape pointer is null");
+  }
+  if (contains(shape))
+  {
+    return 1;
+  }
+  append(shape);
+  return 0;
+}
+
+std::size_t geom::CompositeShape::merge(const CompositeShape& other)
+{
+  std::size_t removed = 0;
+  for (std::size_t i = 0; i < other.size_; ++i)
+  {
+    Shape* const p = other.shapes_[i];
+    if (contains(p) || other.containsBefore(other, i))
+    {
+      ++removed;
+    }
+    else
+    {
+      append(p->clone());
+    }
+  }
+  return removed;
+}
+
+std::size_t geom::CompositeShape::merge(CompositeShape&& other)
+{
+  if (&other == this)
+  {
+    return 0;
+  }
+  std::size_t removed = 0;
+  const std::size_t other_size = other.size_;
+  for (std::size_t i = 0; i < other_size; ++i)
+  {
+    Shape* const p = other.shapes_[i];
+    if (contains(p))
+    {
+      ++removed;
+    }
+    else
+    {
+      append(p);
+    }
+  }
+  other.size_ = 0;
+  return removed;
+}
+
+std::pair<geom::CompositeShape*, std::size_t> geom::CompositeShape::merge(Shape* shape) const
+{
+  std::size_t removed = 0;
+  const bool duplicate_shape = (shape != nullptr) && contains(shape);
+  CompositeShape* const result = new CompositeShape();
+  try
+  {
+    for (std::size_t i = 0; i < size_; ++i)
+    {
+      if (containsBefore(*this, i))
+      {
+        ++removed;
+      }
+      else
+      {
+        result->append(shapes_[i]->clone());
+      }
+    }
+    if (shape != nullptr)
+    {
+      if (duplicate_shape)
+      {
+        ++removed;
+      }
+      else
+      {
+        result->append(shape->clone());
+      }
+    }
+  }
+  catch (...)
+  {
+    delete result;
+    throw;
+  }
+  return {result, removed};
+}
+
+std::pair<geom::CompositeShape*, std::size_t> geom::CompositeShape::merge(const CompositeShape& other) const
+{
+  std::size_t removed = 0;
+  CompositeShape* const result = new CompositeShape();
+  try
+  {
+    for (std::size_t i = 0; i < size_; ++i)
+    {
+      if (containsBefore(*this, i))
+      {
+        ++removed;
+      }
+      else
+      {
+        result->append(shapes_[i]->clone());
+      }
+    }
+    for (std::size_t i = 0; i < other.size_; ++i)
+    {
+      Shape* const p = other.shapes_[i];
+      if (contains(p) || other.containsBefore(other, i))
+      {
+        ++removed;
+      }
+      else
+      {
+        result->append(p->clone());
+      }
+    }
+  }
+  catch (...)
+  {
+    delete result;
+    throw;
+  }
+  return {result, removed};
+}
+
+std::pair<geom::CompositeShape*, std::size_t> geom::CompositeShape::merge(CompositeShape&& other) const
+{
+  std::size_t removed = 0;
+  CompositeShape* const result = new CompositeShape();
+  try
+  {
+    for (std::size_t i = 0; i < size_; ++i)
+    {
+      if (containsBefore(*this, i))
+      {
+        ++removed;
+      }
+      else
+      {
+        result->append(shapes_[i]->clone());
+      }
+    }
+    const std::size_t other_size = other.size_;
+    for (std::size_t i = 0; i < other_size; ++i)
+    {
+      Shape* const p = other.shapes_[i];
+      if (contains(p))
+      {
+        ++removed;
+      }
+      else
+      {
+        result->append(p);
+      }
+    }
+  }
+  catch (...)
+  {
+    delete result;
+    throw;
+  }
+  other.size_ = 0;
+  return {result, removed};
+}
+
+std::size_t geom::CompositeShape::premerge()
+{
+  return merge();
+}
+
+std::pair<geom::CompositeShape*, std::size_t> geom::CompositeShape::premerge() const
+{
+  return merge();
+}
+
+std::size_t geom::CompositeShape::premerge(Shape* shape)
+{
+  if (shape == nullptr)
+  {
+    throw std::invalid_argument("Shape pointer is null");
+  }
+  if (contains(shape))
+  {
+    return 1;
+  }
+  prepend(shape);
+  return 0;
+}
+
+std::size_t geom::CompositeShape::premerge(const CompositeShape& other)
+{
+  std::size_t removed = 0;
+  for (std::size_t i = 0; i < other.size_; ++i)
+  {
+    Shape* const p = other.shapes_[i];
+    if (contains(p) || other.containsBefore(other, i))
+    {
+      ++removed;
+    }
+    else
+    {
+      prepend(p->clone());
+    }
+  }
+  return removed;
+}
+
+std::size_t geom::CompositeShape::premerge(CompositeShape&& other)
+{
+  return mergeAt(std::move(other), 0);
+}
+
+std::pair<geom::CompositeShape*, std::size_t> geom::CompositeShape::premerge(Shape* shape) const
+{
+  return mergeAt(shape, 0);
+}
+
+std::pair<geom::CompositeShape*, std::size_t> geom::CompositeShape::premerge(const CompositeShape& other) const
+{
+  return mergeAt(other, 0);
+}
+
+std::pair<geom::CompositeShape*, std::size_t> geom::CompositeShape::premerge(CompositeShape&& other) const
+{
+  return mergeAt(std::move(other), 0);
+}
+
+std::size_t geom::CompositeShape::mergeAt(Shape* shape, std::size_t index)
+{
+  if (shape == nullptr)
+  {
+    throw std::invalid_argument("Shape pointer is null");
+  }
+  if (index > size_)
+  {
+    throw std::out_of_range("Index out of range");
+  }
+  if (contains(shape))
+  {
+    return 1;
+  }
+  add(shape, index);
+  return 0;
+}
+
+std::size_t geom::CompositeShape::mergeAt(const CompositeShape& other, std::size_t index)
+{
+  if (index > size_)
+  {
+    throw std::out_of_range("Index out of range");
+  }
+  std::size_t removed = 0;
+  std::size_t current_index = index;
+  for (std::size_t i = 0; i < other.size_; ++i)
+  {
+    Shape* const p = other.shapes_[i];
+    if (contains(p) || other.containsBefore(other, i))
+    {
+      ++removed;
+    }
+    else
+    {
+      add(p->clone(), current_index);
+      ++current_index;
+    }
+  }
+  return removed;
+}
+
+std::size_t geom::CompositeShape::mergeAt(CompositeShape&& other, std::size_t index)
+{
+  if (index > size_)
+  {
+    throw std::out_of_range("Index out of range");
+  }
+  if (&other == this)
+  {
+    return 0;
+  }
+  std::size_t removed = 0;
+  std::size_t current_index = index;
+  const std::size_t other_size = other.size_;
+  for (std::size_t i = 0; i < other_size; ++i)
+  {
+    Shape* const p = other.shapes_[i];
+    if (contains(p))
+    {
+      ++removed;
+    }
+    else
+    {
+      add(p, current_index);
+      ++current_index;
+    }
+  }
+  other.size_ = 0;
+  return removed;
+}
+
+std::pair<geom::CompositeShape*, std::size_t> geom::CompositeShape::mergeAt(Shape* shape, std::size_t index) const
+{
+  if (shape == nullptr)
+  {
+    throw std::invalid_argument("Shape pointer is null");
+  }
+  if (index > size_)
+  {
+    throw std::out_of_range("Index out of range");
+  }
+  CompositeShape* const result = new CompositeShape();
+  std::size_t removed = 0;
+  try
+  {
+    for (std::size_t i = 0; i < size_; ++i)
+    {
+      if (containsBefore(*this, i))
+      {
+        ++removed;
+      }
+      else
+      {
+        result->append(shapes_[i]->clone());
+      }
+    }
+    if (contains(shape))
+    {
+      ++removed;
+    }
+    else
+    {
+      result->add(shape->clone(), index);
+    }
+  }
+  catch (...)
+  {
+    delete result;
+    throw;
+  }
+  return {result, removed};
+}
+
+std::pair<geom::CompositeShape*, std::size_t> geom::CompositeShape::mergeAt(
+    const CompositeShape& other, std::size_t index) const
+{
+  if (index > size_)
+  {
+    throw std::out_of_range("Index out of range");
+  }
+  CompositeShape* const result = new CompositeShape();
+  std::size_t removed = 0;
+  try
+  {
+    for (std::size_t i = 0; i < size_; ++i)
+    {
+      if (containsBefore(*this, i))
+      {
+        ++removed;
+      }
+      else
+      {
+        result->append(shapes_[i]->clone());
+      }
+    }
+    std::size_t current_index = index;
+    for (std::size_t i = 0; i < other.size_; ++i)
+    {
+      Shape* const p = other.shapes_[i];
+      if (contains(p) || other.containsBefore(other, i))
+      {
+        ++removed;
+      }
+      else
+      {
+        result->add(p->clone(), current_index);
+        ++current_index;
+      }
+    }
+  }
+  catch (...)
+  {
+    delete result;
+    throw;
+  }
+  return {result, removed};
+}
+
+std::pair<geom::CompositeShape*, std::size_t> geom::CompositeShape::mergeAt(
+    CompositeShape&& other, std::size_t index) const
+{
+  if (index > size_)
+  {
+    throw std::out_of_range("Index out of range");
+  }
+  CompositeShape* const result = new CompositeShape();
+  std::size_t removed = 0;
+  try
+  {
+    for (std::size_t i = 0; i < size_; ++i)
+    {
+      if (containsBefore(*this, i))
+      {
+        ++removed;
+      }
+      else
+      {
+        result->append(shapes_[i]->clone());
+      }
+    }
+    std::size_t current_index = index;
+    const std::size_t other_size = other.size_;
+    for (std::size_t i = 0; i < other_size; ++i)
+    {
+      Shape* const p = other.shapes_[i];
+      if (contains(p))
+      {
+        ++removed;
+      }
+      else
+      {
+        result->add(p, current_index);
+        ++current_index;
+      }
+    }
+  }
+  catch (...)
+  {
+    delete result;
+    throw;
+  }
+  other.size_ = 0;
+  return {result, removed};
 }
 
 geom::Shape*& geom::CompositeShape::first()
@@ -350,4 +1026,48 @@ void geom::CompositeShape::swap(CompositeShape& other) noexcept
   std::swap(shapes_, other.shapes_);
   std::swap(size_, other.size_);
   std::swap(capacity_, other.capacity_);
+}
+
+bool geom::CompositeShape::contains(Shape* shape) const noexcept
+{
+  for (std::size_t i = 0; i < size_; ++i)
+  {
+    if (shapes_[i] == shape)
+    {
+      return true;
+    }
+  }
+  return false;
+}
+
+bool geom::CompositeShape::containsBefore(const CompositeShape& other, std::size_t index) const noexcept
+{
+  for (std::size_t i = 0; i < index; ++i)
+  {
+    if (other.shapes_[i] == other.shapes_[index])
+    {
+      return true;
+    }
+  }
+  return false;
+}
+
+void geom::CompositeShape::stealAllFrom(CompositeShape& other)
+{
+  if (&other == this)
+  {
+    return;
+  }
+  const std::size_t other_size = other.size_;
+  if (other_size == 0)
+  {
+    return;
+  }
+  ensureCapacity(size_ + other_size);
+  for (std::size_t i = 0; i < other_size; ++i)
+  {
+    shapes_[size_ + i] = other.shapes_[i];
+  }
+  size_ += other_size;
+  other.size_ = 0;
 }
