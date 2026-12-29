@@ -2,7 +2,6 @@
 #define COMPOSITE_SHAPE_HPP
 
 #include <cstddef>
-#include <utility>
 
 #include "../common/shape.hpp"
 
@@ -47,29 +46,29 @@ namespace geom
     CompositeShape* add(CompositeShape&& other, std::size_t index) const;
 
     std::size_t merge();
-    std::pair<CompositeShape*, std::size_t> merge() const;
+    CompositeShape* merge(std::size_t& removed) const;
     std::size_t merge(Shape* shape);
     std::size_t merge(const CompositeShape& other);
     std::size_t merge(CompositeShape&& other);
-    std::pair<CompositeShape*, std::size_t> merge(Shape* shape) const;
-    std::pair<CompositeShape*, std::size_t> merge(const CompositeShape& other) const;
-    std::pair<CompositeShape*, std::size_t> merge(CompositeShape&& other) const;
+    CompositeShape* merge(Shape* shape, std::size_t& removed) const;
+    CompositeShape* merge(const CompositeShape& other, std::size_t& removed) const;
+    CompositeShape* merge(CompositeShape&& other, std::size_t& removed) const;
 
     std::size_t premerge();
-    std::pair<CompositeShape*, std::size_t> premerge() const;
+    CompositeShape* premerge(std::size_t& removed) const;
     std::size_t premerge(Shape* shape);
     std::size_t premerge(const CompositeShape& other);
     std::size_t premerge(CompositeShape&& other);
-    std::pair<CompositeShape*, std::size_t> premerge(Shape* shape) const;
-    std::pair<CompositeShape*, std::size_t> premerge(const CompositeShape& other) const;
-    std::pair<CompositeShape*, std::size_t> premerge(CompositeShape&& other) const;
+    CompositeShape* premerge(Shape* shape, std::size_t& removed) const;
+    CompositeShape* premerge(const CompositeShape& other, std::size_t& removed) const;
+    CompositeShape* premerge(CompositeShape&& other, std::size_t& removed) const;
 
     std::size_t mergeAt(Shape* shape, std::size_t index);
     std::size_t mergeAt(const CompositeShape& other, std::size_t index);
     std::size_t mergeAt(CompositeShape&& other, std::size_t index);
-    std::pair<CompositeShape*, std::size_t> mergeAt(Shape* shape, std::size_t index) const;
-    std::pair<CompositeShape*, std::size_t> mergeAt(const CompositeShape& other, std::size_t index) const;
-    std::pair<CompositeShape*, std::size_t> mergeAt(CompositeShape&& other, std::size_t index) const;
+    CompositeShape* mergeAt(Shape* shape, std::size_t index, std::size_t& removed) const;
+    CompositeShape* mergeAt(const CompositeShape& other, std::size_t index, std::size_t& removed) const;
+    CompositeShape* mergeAt(CompositeShape&& other, std::size_t index, std::size_t& removed) const;
 
     Shape*& first();
     Shape* const& first() const;
@@ -98,7 +97,6 @@ namespace geom
     void swap(CompositeShape& other) noexcept;
     bool contains(Shape* shape) const noexcept;
     bool containsBefore(const CompositeShape& other, std::size_t index) const noexcept;
-    void stealAllFrom(CompositeShape& other);
 
     Shape** shapes_;
     std::size_t size_;

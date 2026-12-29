@@ -72,9 +72,10 @@ int main()
     delete extra_shape;
     delete extra_new;
 
-    const std::pair<geom::CompositeShape*, std::size_t> deduped = const_root.merge();
-    std::cout << "Total duplicates in root: " << deduped.second << "\n";
-    delete deduped.first;
+    std::size_t total_removed = 0;
+    geom::CompositeShape* const deduped = const_root.merge(total_removed);
+    std::cout << "Total duplicates in root: " << total_removed << "\n";
+    delete deduped;
 
     root.shrink();
     std::cout << "Root size: " << root.size();

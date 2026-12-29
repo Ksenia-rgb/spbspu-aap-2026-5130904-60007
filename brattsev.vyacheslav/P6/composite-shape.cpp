@@ -242,19 +242,8 @@ void geom::CompositeShape::add(const CompositeShape& other, std::size_t index)
   }
   if (&other == this)
   {
-    const std::size_t other_size = other.size_;
-    ensureCapacity(size_ + other_size);
-    for (std::size_t i = 0; i < other_size; ++i)
-    {
-      const Shape* const src = other.shapes_[i];
-      Shape* const copy = src->clone();
-      for (std::size_t j = size_; j > index + i; --j)
-      {
-        shapes_[j] = shapes_[j - 1];
-      }
-      shapes_[index + i] = copy;
-      ++size_;
-    }
+    const CompositeShape copy(*this);
+    add(copy, index);
     return;
   }
   const std::size_t other_size = other.size_;
@@ -282,7 +271,7 @@ void geom::CompositeShape::add(CompositeShape&& other, std::size_t index)
   }
   if (&other == this)
   {
-    add(static_cast<const CompositeShape&>(other), index);
+    add(other, index);
     return;
   }
   const std::size_t other_size = other.size_;
@@ -392,9 +381,9 @@ std::size_t geom::CompositeShape::merge()
   return removed;
 }
 
-std::pair<geom::CompositeShape*, std::size_t> geom::CompositeShape::merge() const
+geom::CompositeShape* geom::CompositeShape::merge(std::size_t& removed) const
 {
-  std::size_t removed = 0;
+  removed = 0;
   CompositeShape* const result = new CompositeShape();
   try
   {
@@ -415,7 +404,7 @@ std::pair<geom::CompositeShape*, std::size_t> geom::CompositeShape::merge() cons
     delete result;
     throw;
   }
-  return {result, removed};
+  return result;
 }
 
 std::size_t geom::CompositeShape::merge(Shape* shape)
@@ -474,9 +463,9 @@ std::size_t geom::CompositeShape::merge(CompositeShape&& other)
   return removed;
 }
 
-std::pair<geom::CompositeShape*, std::size_t> geom::CompositeShape::merge(Shape* shape) const
+geom::CompositeShape* geom::CompositeShape::merge(Shape* shape, std::size_t& removed) const
 {
-  std::size_t removed = 0;
+  removed = 0;
   const bool duplicate_shape = (shape != nullptr) && contains(shape);
   CompositeShape* const result = new CompositeShape();
   try
@@ -509,12 +498,12 @@ std::pair<geom::CompositeShape*, std::size_t> geom::CompositeShape::merge(Shape*
     delete result;
     throw;
   }
-  return {result, removed};
+  return result;
 }
 
-std::pair<geom::CompositeShape*, std::size_t> geom::CompositeShape::merge(const CompositeShape& other) const
+geom::CompositeShape* geom::CompositeShape::merge(const CompositeShape& other, std::size_t& removed) const
 {
-  std::size_t removed = 0;
+  removed = 0;
   CompositeShape* const result = new CompositeShape();
   try
   {
@@ -547,12 +536,12 @@ std::pair<geom::CompositeShape*, std::size_t> geom::CompositeShape::merge(const 
     delete result;
     throw;
   }
-  return {result, removed};
+  return result;
 }
 
-std::pair<geom::CompositeShape*, std::size_t> geom::CompositeShape::merge(CompositeShape&& other) const
+geom::CompositeShape* geom::CompositeShape::merge(CompositeShape&& other, std::size_t& removed) const
 {
-  std::size_t removed = 0;
+  removed = 0;
   CompositeShape* const result = new CompositeShape();
   try
   {
@@ -587,7 +576,7 @@ std::pair<geom::CompositeShape*, std::size_t> geom::CompositeShape::merge(Compos
     throw;
   }
   other.size_ = 0;
-  return {result, removed};
+  return result;
 }
 
 std::size_t geom::CompositeShape::premerge()
@@ -595,9 +584,9 @@ std::size_t geom::CompositeShape::premerge()
   return merge();
 }
 
-std::pair<geom::CompositeShape*, std::size_t> geom::CompositeShape::premerge() const
+geom::CompositeShape* geom::CompositeShape::premerge(std::size_t& removed) const
 {
-  return merge();
+  return merge(removed);
 }
 
 std::size_t geom::CompositeShape::premerge(Shape* shape)
@@ -637,19 +626,19 @@ std::size_t geom::CompositeShape::premerge(CompositeShape&& other)
   return mergeAt(std::move(other), 0);
 }
 
-std::pair<geom::CompositeShape*, std::size_t> geom::CompositeShape::premerge(Shape* shape) const
+geom::CompositeShape* geom::CompositeShape::premerge(Shape* shape, std::size_t& removed) const
 {
-  return mergeAt(shape, 0);
+  return mergeAt(shape, 0, removed);
 }
 
-std::pair<geom::CompositeShape*, std::size_t> geom::CompositeShape::premerge(const CompositeShape& other) const
+geom::CompositeShape* geom::CompositeShape::premerge(const CompositeShape& other, std::size_t& removed) const
 {
-  return mergeAt(other, 0);
+  return mergeAt(other, 0, removed);
 }
 
-std::pair<geom::CompositeShape*, std::size_t> geom::CompositeShape::premerge(CompositeShape&& other) const
+geom::CompositeShape* geom::CompositeShape::premerge(CompositeShape&& other, std::size_t& removed) const
 {
-  return mergeAt(std::move(other), 0);
+  return mergeAt(std::move(other), 0, removed);
 }
 
 std::size_t geom::CompositeShape::mergeAt(Shape* shape, std::size_t index)
@@ -724,7 +713,7 @@ std::size_t geom::CompositeShape::mergeAt(CompositeShape&& other, std::size_t in
   return removed;
 }
 
-std::pair<geom::CompositeShape*, std::size_t> geom::CompositeShape::mergeAt(Shape* shape, std::size_t index) const
+geom::CompositeShape* geom::CompositeShape::mergeAt(Shape* shape, std::size_t index, std::size_t& removed) const
 {
   if (shape == nullptr)
   {
@@ -734,8 +723,8 @@ std::pair<geom::CompositeShape*, std::size_t> geom::CompositeShape::mergeAt(Shap
   {
     throw std::out_of_range("Index out of range");
   }
+  removed = 0;
   CompositeShape* const result = new CompositeShape();
-  std::size_t removed = 0;
   try
   {
     for (std::size_t i = 0; i < size_; ++i)
@@ -763,18 +752,18 @@ std::pair<geom::CompositeShape*, std::size_t> geom::CompositeShape::mergeAt(Shap
     delete result;
     throw;
   }
-  return {result, removed};
+  return result;
 }
 
-std::pair<geom::CompositeShape*, std::size_t> geom::CompositeShape::mergeAt(
-    const CompositeShape& other, std::size_t index) const
+geom::CompositeShape* geom::CompositeShape::mergeAt(
+    const CompositeShape& other, std::size_t index, std::size_t& removed) const
 {
   if (index > size_)
   {
     throw std::out_of_range("Index out of range");
   }
+  removed = 0;
   CompositeShape* const result = new CompositeShape();
-  std::size_t removed = 0;
   try
   {
     for (std::size_t i = 0; i < size_; ++i)
@@ -808,18 +797,18 @@ std::pair<geom::CompositeShape*, std::size_t> geom::CompositeShape::mergeAt(
     delete result;
     throw;
   }
-  return {result, removed};
+  return result;
 }
 
-std::pair<geom::CompositeShape*, std::size_t> geom::CompositeShape::mergeAt(
-    CompositeShape&& other, std::size_t index) const
+geom::CompositeShape* geom::CompositeShape::mergeAt(
+    CompositeShape&& other, std::size_t index, std::size_t& removed) const
 {
   if (index > size_)
   {
     throw std::out_of_range("Index out of range");
   }
+  removed = 0;
   CompositeShape* const result = new CompositeShape();
-  std::size_t removed = 0;
   try
   {
     for (std::size_t i = 0; i < size_; ++i)
@@ -855,7 +844,7 @@ std::pair<geom::CompositeShape*, std::size_t> geom::CompositeShape::mergeAt(
     throw;
   }
   other.size_ = 0;
-  return {result, removed};
+  return result;
 }
 
 geom::Shape*& geom::CompositeShape::first()
@@ -1050,24 +1039,4 @@ bool geom::CompositeShape::containsBefore(const CompositeShape& other, std::size
     }
   }
   return false;
-}
-
-void geom::CompositeShape::stealAllFrom(CompositeShape& other)
-{
-  if (&other == this)
-  {
-    return;
-  }
-  const std::size_t other_size = other.size_;
-  if (other_size == 0)
-  {
-    return;
-  }
-  ensureCapacity(size_ + other_size);
-  for (std::size_t i = 0; i < other_size; ++i)
-  {
-    shapes_[size_ + i] = other.shapes_[i];
-  }
-  size_ += other_size;
-  other.size_ = 0;
 }

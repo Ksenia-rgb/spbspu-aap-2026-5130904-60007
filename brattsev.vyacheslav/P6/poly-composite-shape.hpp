@@ -2,7 +2,6 @@
 #define POLY_COMPOSITE_SHAPE_HPP
 
 #include <cstddef>
-#include <utility>
 
 #include "../common/shape.hpp"
 #include "composite-shape.hpp"
@@ -41,7 +40,7 @@ namespace geom
     void add(CompositeShape&& other, std::size_t index);
 
     std::size_t merge();
-    std::pair<PolyCompositeShape*, std::size_t> merge() const;
+    PolyCompositeShape* merge(std::size_t& removed) const;
     std::size_t merge(Shape* shape);
     std::size_t merge(const CompositeShape& other);
     std::size_t merge(CompositeShape&& other);

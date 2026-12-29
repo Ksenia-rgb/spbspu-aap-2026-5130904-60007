@@ -33,7 +33,7 @@ geom::PolyCompositeShape& geom::PolyCompositeShape::operator=(PolyCompositeShape
 }
 
 geom::PolyCompositeShape::~PolyCompositeShape()
-= default;
+{}
 
 geom::Shape* geom::PolyCompositeShape::clone() const
 {
@@ -145,13 +145,22 @@ std::size_t geom::PolyCompositeShape::merge()
   return composite_.merge();
 }
 
-std::pair<geom::PolyCompositeShape*, std::size_t> geom::PolyCompositeShape::merge() const
+geom::PolyCompositeShape* geom::PolyCompositeShape::merge(std::size_t& removed) const
 {
-  std::pair<CompositeShape*, std::size_t> merged = composite_.merge();
+  CompositeShape* const merged = composite_.merge(removed);
   PolyCompositeShape* const poly = new PolyCompositeShape();
-  poly->composite_ = std::move(*merged.first);
-  delete merged.first;
-  return {poly, merged.second};
+  try
+  {
+    poly->composite_ = std::move(*merged);
+  }
+  catch (...)
+  {
+    delete merged;
+    delete poly;
+    throw;
+  }
+  delete merged;
+  return poly;
 }
 
 std::size_t geom::PolyCompositeShape::merge(Shape* shape)
