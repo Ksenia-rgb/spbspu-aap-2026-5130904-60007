@@ -1,3 +1,4 @@
+#include <cctype>
 #include <cstddef>
 #include <cstring>
 #include <iostream>
@@ -33,8 +34,7 @@ namespace kugushev {
     std::size_t cap_ = 0;
   };
 
-  char* readline(std::size_t& length);
-  int readline(std::istream& input, AString& line);
+  int readline(AString*& words, std::size_t& count, int (*is_delimiter)(int));
   char* uniteTwo(const char* a, const char* b, char* res) noexcept;
 
   constexpr int memerr = 1;
@@ -60,11 +60,15 @@ namespace kugushev {
 
 int main()
 {
-  kugushev::AString input;
-  int error = kugushev::readline(std::cin, input);
-  if (!error && !kugushev::printResult(input)) {
-    error = kugushev::memerr;
+  std::size_t count = 0;
+  kugushev::AString* words = nullptr;
+  int error = kugushev::readline(words, count, std::isspace);
+  for (std::size_t i = 0; i < count && !error; ++i) {
+    if (!kugushev::printResult(words[i])) {
+      error = kugushev::memerr;
+    }
   }
+  delete[] words;
   if (error == kugushev::memerr) {
     std::cerr << "Not enough memory\n";
   } else if (error == kugushev::inputerr) {
@@ -100,6 +104,25 @@ namespace kugushev {
     }
     delete[] buf;
     buf = bigger;
+    cap = next;
+    return true;
+  }
+
+  bool growWords(AString*& words, std::size_t count, std::size_t& cap)
+  {
+    const std::size_t next = nextCapacity(cap);
+    if (next == 0) {
+      return false;
+    }
+    AString* const bigger = new (std::nothrow) AString[next];
+    if (!bigger) {
+      return false;
+    }
+    for (std::size_t i = 0; i < count; ++i) {
+      bigger[i] = std::move(words[i]);
+    }
+    delete[] words;
+    words = bigger;
     cap = next;
     return true;
   }
@@ -212,38 +235,34 @@ namespace kugushev {
   }
 }
 
-int kugushev::readline(std::istream& input, AString& line)
+int kugushev::readline(AString*& words, std::size_t& count, int (*is_delimiter)(int))
 {
-  line = AString();
+  if (!is_delimiter) {
+    return inputerr;
+  }
+  count = 0;
+  std::size_t cap = 0;
+  bool in_word = false;
   char c = 0;
-  while (input.get(c) && c != '\n') {
-    const int error = line.insert(line.size(), c);
+  while (std::cin.get(c) && c != '\n') {
+    if (is_delimiter(static_cast< unsigned char >(c))) {
+      in_word = false;
+      continue;
+    }
+    if (!in_word) {
+      if (count == cap && !growWords(words, count, cap)) {
+        return memerr;
+      }
+      ++count;
+      in_word = true;
+    }
+    AString& word = words[count - 1];
+    const int error = word.insert(word.size(), c);
     if (error) {
       return error;
     }
   }
-  if (input.bad() || line.size() == 0) {
-    return inputerr;
-  }
-  if (input.eof()) {
-    input.clear(input.rdstate() & ~std::ios::failbit);
-  }
-  return 0;
-}
-
-char* kugushev::readline(std::size_t& length)
-{
-  AString line;
-  length = 0;
-  if (readline(std::cin, line)) {
-    return nullptr;
-  }
-  char* const buf = new (std::nothrow) char[line.size() + 1];
-  if (buf) {
-    std::memcpy(buf, line.cStr(), line.size() + 1);
-    length = line.size();
-  }
-  return buf;
+  return std::cin.bad() || count == 0 ? inputerr : 0;
 }
 
 char* kugushev::uniteTwo(const char* a, const char* b, char* res) noexcept
