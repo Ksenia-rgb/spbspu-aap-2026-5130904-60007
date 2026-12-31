@@ -2,6 +2,7 @@
 #define SEQUENCE_PROPERTY_HPP
 
 #include <cstddef>
+#include <iosfwd>
 
 namespace semenov
 {
@@ -16,6 +17,8 @@ namespace semenov
     virtual void next(int value) = 0;
     virtual std::size_t result() const = 0;
   };
+
+  std::istream& readSequence(std::istream& input, SequenceProperty& property);
 }
 
 #endif

@@ -1,20 +1,24 @@
 #include "greater-less.hpp"
+#include <exception>
 #include <iostream>
 
 int main()
 {
-  semenov::GreaterLess greaterLess;
-  semenov::SequenceProperty& property = greaterLess;
-  int value = 0;
-  while (std::cin >> value && value != 0)
+  semenov::GreaterLess counter;
+  semenov::SequenceProperty& property = counter;
+  try
   {
-    property(value);
+    if (!semenov::readSequence(std::cin, property))
+    {
+      std::cerr << "Incorrect input\n";
+      return 1;
+    }
+    std::cout << property() << '\n';
   }
-  if (!std::cin)
+  catch (const std::exception& error)
   {
-    std::cerr << "Incorrect input\n";
+    std::cerr << error.what() << '\n';
     return 1;
   }
-  std::cout << property() << '\n';
   return 0;
 }
