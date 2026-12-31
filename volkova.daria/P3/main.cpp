@@ -6,6 +6,7 @@
 namespace volkova
 {
   const double tenths_degree = 10.0;
+
   void printTenths(std::ostream& out, double v)
   {
     long long t = std::llround(v * tenths_degree);
@@ -53,12 +54,13 @@ int main(int argc, char** argv)
     std::cerr << "Input is not a matrix\n";
     return 2;
   }
-  const long long total = static_cast< long long >(rows) * cols;
 
+  const long long total = static_cast< long long >(rows) * cols;
   const int stack_capacity = 10000;
   int stack_arr[stack_capacity];
   int* dyn_arr = nullptr;
   int* m = stack_arr;
+
   if (num == 2)
   {
     dyn_arr = new int[total];
@@ -79,6 +81,7 @@ int main(int argc, char** argv)
       return 2;
     }
   }
+
   char extra = 0;
   if (in >> extra)
   {
@@ -89,6 +92,7 @@ int main(int argc, char** argv)
 
   std::ofstream out(argv[3]);
   out << rows << ' ' << cols;
+
   for (int r = 0; r < rows; ++r)
   {
     for (int c = 0; c < cols; ++c)
